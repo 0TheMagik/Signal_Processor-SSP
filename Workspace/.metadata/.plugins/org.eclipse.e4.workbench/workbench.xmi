@@ -119,7 +119,7 @@
           </children>
         </children>
         <children xsi:type="advanced:Perspective" xmi:id="_uNCaCc4gEfGI4I8sgkzKDw" elementId="org.eclipse.debug.ui.DebugPerspective" selectedElement="_uNCaCs4gEfGI4I8sgkzKDw" label="Debug">
-          <persistedState key="persp.hiddenItems" value="persp.hideToolbarSC:print,persp.hideToolbarSC:org.eclipse.ui.edit.undo,persp.hideToolbarSC:org.eclipse.ui.edit.redo,persp.hideToolbarSC:org.eclipse.ui.edit.text.toggleShowSelectedElementOnly,persp.hideToolbarSC:org.eclipse.debug.ui.commands.RunToLine,persp.hideToolbarSC:org.eclipse.jdt.ui.actions.OpenProjectWizard,persp.hideToolbarSC:org.eclipse.e4.ui.importer.openDirectory.menu,"/>
+          <persistedState key="persp.hiddenItems" value="persp.hideToolbarSC:print,persp.hideToolbarSC:org.eclipse.ui.edit.undo,persp.hideToolbarSC:org.eclipse.ui.edit.redo,persp.hideToolbarSC:org.eclipse.ui.edit.text.toggleShowSelectedElementOnly,persp.hideToolbarSC:org.eclipse.debug.ui.commands.RunToLine,persp.hideToolbarSC:org.eclipse.jdt.ui.actions.OpenProjectWizard,persp.hideToolbarSC:org.eclipse.e4.ui.importer.openDirectory.menu,persp.actionSet:org.eclipse.cdt.ui.buildConfigActionSet,"/>
           <tags>persp.actionSet:com.xilinx.ide.debug.ui.launchActionSet</tags>
           <tags>persp.actionSet:org.eclipse.ide.search.searchActionSet</tags>
           <tags>persp.actionSet:org.eclipse.ui.cheatsheets.actionSet</tags>
@@ -180,7 +180,7 @@
           <children xsi:type="basic:PartSashContainer" xmi:id="_uNCaCs4gEfGI4I8sgkzKDw" selectedElement="_uNEPLM4gEfGI4I8sgkzKDw" horizontal="true">
             <children xsi:type="basic:PartSashContainer" xmi:id="_uNCaC84gEfGI4I8sgkzKDw" containerData="2500" selectedElement="_uNEPIM4gEfGI4I8sgkzKDw">
               <children xsi:type="basic:PartSashContainer" xmi:id="_uNEPIM4gEfGI4I8sgkzKDw" containerData="6000" selectedElement="_uNEPIc4gEfGI4I8sgkzKDw" horizontal="true">
-                <children xsi:type="basic:PartStack" xmi:id="_uNEPIc4gEfGI4I8sgkzKDw" elementId="org.eclipse.debug.internal.ui.NavigatorFolderView" containerData="5000" selectedElement="_uNEPIs4gEfGI4I8sgkzKDw">
+                <children xsi:type="basic:PartStack" xmi:id="_uNEPIc4gEfGI4I8sgkzKDw" elementId="org.eclipse.debug.internal.ui.NavigatorFolderView" containerData="5000" selectedElement="_uNEPKs4gEfGI4I8sgkzKDw">
                   <tags>org.eclipse.e4.primaryNavigationStack</tags>
                   <children xsi:type="advanced:Placeholder" xmi:id="_uNEPIs4gEfGI4I8sgkzKDw" elementId="org.eclipse.debug.ui.DebugView" ref="_uNGr6s4gEfGI4I8sgkzKDw" closeable="true">
                     <tags>View</tags>
@@ -202,6 +202,10 @@
                     <tags>View</tags>
                     <tags>categoryTag:Java</tags>
                   </children>
+                  <children xsi:type="advanced:Placeholder" xmi:id="_uNEPKs4gEfGI4I8sgkzKDw" elementId="com.xilinx.ide.projectExplorer" ref="_uNFdSc4gEfGI4I8sgkzKDw" closeable="true">
+                    <tags>View</tags>
+                    <tags>categoryTag:Vitis</tags>
+                  </children>
                 </children>
                 <children xsi:type="basic:PartStack" xmi:id="_uNEPJ84gEfGI4I8sgkzKDw" elementId="org.eclipse.cdt.dsf.gdb.ui.tracecontrol.viewMStack" toBeRendered="false" containerData="5000">
                   <children xsi:type="advanced:Placeholder" xmi:id="_uNEPKM4gEfGI4I8sgkzKDw" elementId="org.eclipse.cdt.dsf.gdb.ui.tracecontrol.view" toBeRendered="false" ref="_uNGsCM4gEfGI4I8sgkzKDw" closeable="true">
@@ -211,10 +215,6 @@
                 </children>
               </children>
               <children xsi:type="basic:PartStack" xmi:id="_uNEPKc4gEfGI4I8sgkzKDw" elementId="com.xilinx.ide.projectExplorerMStack" containerData="4000" selectedElement="_uNEPK84gEfGI4I8sgkzKDw">
-                <children xsi:type="advanced:Placeholder" xmi:id="_uNEPKs4gEfGI4I8sgkzKDw" elementId="com.xilinx.ide.projectExplorer" ref="_uNFdSc4gEfGI4I8sgkzKDw" closeable="true">
-                  <tags>View</tags>
-                  <tags>categoryTag:Vitis</tags>
-                </children>
                 <children xsi:type="advanced:Placeholder" xmi:id="_uNEPK84gEfGI4I8sgkzKDw" elementId="com.xilinx.sdx.assistant.assistantView" ref="_uNGris4gEfGI4I8sgkzKDw" closeable="true">
                   <tags>View</tags>
                   <tags>categoryTag:Vitis</tags>
@@ -423,7 +423,7 @@
           <tags>com.xilinx.sdx.ui.settingseditor</tags>
         </children>
         <children xsi:type="basic:Part" xmi:id="_uNFdRM4gEfGI4I8sgkzKDw" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="echo.c" iconURI="platform:/plugin/org.eclipse.cdt.ui/icons/obj16/c_file_obj.gif" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.cdt.ui.editor.CEditor&quot; name=&quot;echo.c&quot; partName=&quot;echo.c&quot; title=&quot;echo.c&quot; tooltip=&quot;SSP/src/echo.c&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/SSP/src/echo.c&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;2498&quot; selectionTopPixel=&quot;1599&quot;/>&#xD;&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.cdt.ui.editor.CEditor&quot; name=&quot;echo.c&quot; partName=&quot;echo.c&quot; title=&quot;echo.c&quot; tooltip=&quot;SSP/src/echo.c&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/SSP/src/echo.c&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;1905&quot; selectionTopPixel=&quot;158&quot;/>&#xD;&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.cdt.ui.editor.CEditor</tags>
@@ -577,7 +577,7 @@
         <tags>ViewMenu</tags>
         <tags>menuContribution:menu</tags>
       </menus>
-      <toolbar xmi:id="_wVndwc4lEfGV6K6Md9sVVg" elementId="org.eclipse.debug.ui.DebugView"/>
+      <toolbar xmi:id="_wVndwc4lEfGV6K6Md9sVVg" elementId="org.eclipse.debug.ui.DebugView" visible="false"/>
     </sharedElements>
     <sharedElements xsi:type="basic:Part" xmi:id="_uNGr684gEfGI4I8sgkzKDw" elementId="org.eclipse.ui.navigator.ProjectExplorer" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Project Explorer" iconURI="platform:/plugin/org.eclipse.ui.navigator.resources/icons/full/eview16/resource_persp.png" tooltip="" closeable="true">
       <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.navigator.resources.ProjectExplorer"/>
@@ -3494,6 +3494,7 @@
   <addons xmi:id="_uNPPsM4gEfGI4I8sgkzKDw" elementId="com.xilinx.sdk.targetmanager.ui.addon.view" contributionURI="bundleclass://com.xilinx.sdk.targetmanager/com.xilinx.sdk.targetmanager.ui.ViewVisibilityAdapterAddon"/>
   <addons xmi:id="_uNPPsc4gEfGI4I8sgkzKDw" elementId="com.xilinx.sdk.targetmanager.ui.addon.view" contributionURI="bundleclass://com.xilinx.sdk.targetmanager/com.xilinx.sdk.targetmanager.ui.ViewVisibilityAdapterAddon"/>
   <addons xmi:id="_bBHiMc4hEfGV6K6Md9sVVg" elementId="com.xilinx.sdk.targetmanager.ui.addon.view" contributionURI="bundleclass://com.xilinx.sdk.targetmanager/com.xilinx.sdk.targetmanager.ui.ViewVisibilityAdapterAddon"/>
+  <addons xmi:id="_RBuxcdUzEfGPt4g5iHAgKg" elementId="com.xilinx.sdk.targetmanager.ui.addon.view" contributionURI="bundleclass://com.xilinx.sdk.targetmanager/com.xilinx.sdk.targetmanager.ui.ViewVisibilityAdapterAddon"/>
   <categories xmi:id="_uNPPss4gEfGI4I8sgkzKDw" elementId="org.eclipse.team.ui.category.team" name="Team" description="Actions that apply when working with a Team"/>
   <categories xmi:id="_uNPPs84gEfGI4I8sgkzKDw" elementId="org.eclipse.ui.category.views" name="Views" description="Commands for opening views"/>
   <categories xmi:id="_uNPPtM4gEfGI4I8sgkzKDw" elementId="org.eclipse.ui.category.edit" name="Edit"/>

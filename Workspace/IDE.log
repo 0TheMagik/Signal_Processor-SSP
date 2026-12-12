@@ -364,3 +364,12 @@ con
 
 21:36:08 INFO  : Launch script is exported to file 'C:\Users\USER\Documents\Vivado_Project\Signal_Processor-SSP\Workspace\SSP_system\_ide\scripts\systemdebugger_ssp_system_standalone.tcl'
 21:48:01 INFO  : Disconnected from the channel tcfchan#9.
+20:59:26 DEBUG : Logs will be stored at 'C:/Users/USER/Documents/Vivado_Project/Signal_Processor-SSP/Workspace/IDE.log'.
+20:59:28 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Users\USER\Documents\Vivado_Project\Signal_Processor-SSP\Workspace\temp_xsdb_launch_script.tcl
+20:59:34 INFO  : XSCT server has started successfully.
+20:59:34 INFO  : plnx-install-location is set to ''
+20:59:34 INFO  : Successfully done setting XSCT server connection channel  
+20:59:34 INFO  : Successfully done setting workspace for the tool. 
+20:59:50 INFO  : Registering command handlers for Vitis TCF services
+20:59:50 INFO  : Platform repository initialization has completed.
+21:00:01 INFO  : Successfully done query RDI_DATADIR 
