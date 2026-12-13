@@ -1,0 +1,550 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x524AB855AFC6BECF",
+      "device": "xc7z010clg400-1",
+      "name": "Signal_Proc_Pipeline",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "None",
+      "tool_version": "2024.2.2",
+      "validated": "true"
+    },
+    "design_tree": {
+      "fir_compiler_0_I": "",
+      "c_addsub_0": "",
+      "fir_compiler_1_Q": "",
+      "fir_compiler_2_Q": "",
+      "fir_compiler_3_I": "",
+      "c_addsub_1": "",
+      "util_vector_logic_0": "",
+      "util_vector_logic_1": ""
+    },
+    "ports": {
+      "clk": {
+        "direction": "I"
+      },
+      "Subtract": {
+        "type": "data",
+        "direction": "O",
+        "left": "16",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": [
+              "xilinx.com:interface:datatypes:1.0 {",
+              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
+              "{} maximum {}} value 17} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
+              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 17",
+              "}"
+            ],
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "Add": {
+        "type": "data",
+        "direction": "O",
+        "left": "16",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": [
+              "xilinx.com:interface:datatypes:1.0 {",
+              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
+              "{} maximum {}} value 17} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
+              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 17",
+              "}"
+            ],
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "s_axis_data_tdata_I": {
+        "direction": "I",
+        "left": "15",
+        "right": "0"
+      },
+      "s_axis_data_tvalid": {
+        "direction": "I"
+      },
+      "s_axis_data_tdata_Q": {
+        "direction": "I",
+        "left": "15",
+        "right": "0"
+      },
+      "tready_I": {
+        "direction": "O",
+        "left": "0",
+        "right": "0",
+        "parameters": {
+          "PortType": {
+            "value": "undef",
+            "value_src": "ip_prop"
+          },
+          "PortType.PROP_SRC": {
+            "value": "false",
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "tready_Q": {
+        "direction": "O",
+        "left": "0",
+        "right": "0",
+        "parameters": {
+          "PortType": {
+            "value": "undef",
+            "value_src": "ip_prop"
+          },
+          "PortType.PROP_SRC": {
+            "value": "false",
+            "value_src": "ip_prop"
+          }
+        }
+      }
+    },
+    "components": {
+      "fir_compiler_0_I": {
+        "vlnv": "xilinx.com:ip:fir_compiler:7.2",
+        "ip_revision": "23",
+        "xci_name": "Signal_Proc_Pipeline_fir_compiler_0_0",
+        "xci_path": "ip\\Signal_Proc_Pipeline_fir_compiler_0_0\\Signal_Proc_Pipeline_fir_compiler_0_0.xci",
+        "inst_hier_path": "fir_compiler_0_I",
+        "parameters": {
+          "Clock_Frequency": {
+            "value": "300.0"
+          },
+          "CoefficientSource": {
+            "value": "COE_File"
+          },
+          "Coefficient_File": {
+            "value": "../../../../Matlab/Signal/LFM_matched_I.coe"
+          },
+          "Coefficient_Fractional_Bits": {
+            "value": "0"
+          },
+          "Coefficient_Sets": {
+            "value": "1"
+          },
+          "Coefficient_Sign": {
+            "value": "Signed"
+          },
+          "Coefficient_Structure": {
+            "value": "Inferred"
+          },
+          "Coefficient_Width": {
+            "value": "16"
+          },
+          "ColumnConfig": {
+            "value": "8"
+          },
+          "Decimation_Rate": {
+            "value": "1"
+          },
+          "Filter_Architecture": {
+            "value": "Systolic_Multiply_Accumulate"
+          },
+          "Filter_Type": {
+            "value": "Single_Rate"
+          },
+          "Interpolation_Rate": {
+            "value": "1"
+          },
+          "Number_Channels": {
+            "value": "1"
+          },
+          "Number_Paths": {
+            "value": "1"
+          },
+          "Output_Rounding_Mode": {
+            "value": "Truncate_LSBs"
+          },
+          "Output_Width": {
+            "value": "16"
+          },
+          "Quantization": {
+            "value": "Integer_Coefficients"
+          },
+          "RateSpecification": {
+            "value": "Input_Sample_Period"
+          },
+          "SamplePeriod": {
+            "value": "128"
+          },
+          "Sample_Frequency": {
+            "value": "0.001"
+          },
+          "Zero_Pack_Factor": {
+            "value": "1"
+          }
+        }
+      },
+      "c_addsub_0": {
+        "vlnv": "xilinx.com:ip:c_addsub:12.0",
+        "ip_revision": "19",
+        "xci_name": "Signal_Proc_Pipeline_c_addsub_0_1",
+        "xci_path": "ip\\Signal_Proc_Pipeline_c_addsub_0_1\\Signal_Proc_Pipeline_c_addsub_0_1.xci",
+        "inst_hier_path": "c_addsub_0",
+        "parameters": {
+          "A_Width": {
+            "value": "16"
+          },
+          "Add_Mode": {
+            "value": "Subtract"
+          },
+          "B_Value": {
+            "value": "0000000000000000"
+          },
+          "B_Width": {
+            "value": "16"
+          },
+          "CE": {
+            "value": "false"
+          },
+          "Latency": {
+            "value": "1"
+          },
+          "Out_Width": {
+            "value": "17"
+          }
+        }
+      },
+      "fir_compiler_1_Q": {
+        "vlnv": "xilinx.com:ip:fir_compiler:7.2",
+        "ip_revision": "23",
+        "xci_name": "Signal_Proc_Pipeline_fir_compiler_1_1",
+        "xci_path": "ip\\Signal_Proc_Pipeline_fir_compiler_1_1\\Signal_Proc_Pipeline_fir_compiler_1_1.xci",
+        "inst_hier_path": "fir_compiler_1_Q",
+        "parameters": {
+          "Channel_Sequence": {
+            "value": "Basic"
+          },
+          "Clock_Frequency": {
+            "value": "300.0"
+          },
+          "CoefficientSource": {
+            "value": "COE_File"
+          },
+          "Coefficient_File": {
+            "value": "../../../../Matlab/Signal/LFM_matched_Q.coe"
+          },
+          "Coefficient_Fractional_Bits": {
+            "value": "0"
+          },
+          "Coefficient_Sets": {
+            "value": "1"
+          },
+          "Coefficient_Sign": {
+            "value": "Signed"
+          },
+          "Coefficient_Structure": {
+            "value": "Inferred"
+          },
+          "Coefficient_Width": {
+            "value": "16"
+          },
+          "ColumnConfig": {
+            "value": "8"
+          },
+          "DATA_Has_TLAST": {
+            "value": "Not_Required"
+          },
+          "Filter_Architecture": {
+            "value": "Systolic_Multiply_Accumulate"
+          },
+          "M_DATA_Has_TUSER": {
+            "value": "Not_Required"
+          },
+          "Number_Channels": {
+            "value": "1"
+          },
+          "Output_Rounding_Mode": {
+            "value": "Truncate_LSBs"
+          },
+          "Output_Width": {
+            "value": "16"
+          },
+          "Quantization": {
+            "value": "Integer_Coefficients"
+          },
+          "RateSpecification": {
+            "value": "Input_Sample_Period"
+          },
+          "S_DATA_Has_TUSER": {
+            "value": "Not_Required"
+          },
+          "SamplePeriod": {
+            "value": "128"
+          },
+          "Sample_Frequency": {
+            "value": "0.001"
+          },
+          "Select_Pattern": {
+            "value": "All"
+          }
+        }
+      },
+      "fir_compiler_2_Q": {
+        "vlnv": "xilinx.com:ip:fir_compiler:7.2",
+        "ip_revision": "23",
+        "xci_name": "Signal_Proc_Pipeline_fir_compiler_2_0",
+        "xci_path": "ip\\Signal_Proc_Pipeline_fir_compiler_2_0\\Signal_Proc_Pipeline_fir_compiler_2_0.xci",
+        "inst_hier_path": "fir_compiler_2_Q",
+        "parameters": {
+          "CoefficientSource": {
+            "value": "COE_File"
+          },
+          "Coefficient_File": {
+            "value": "../../../../Matlab/Signal/LFM_matched_Q.coe"
+          },
+          "Coefficient_Fractional_Bits": {
+            "value": "0"
+          },
+          "Coefficient_Sets": {
+            "value": "1"
+          },
+          "Coefficient_Sign": {
+            "value": "Signed"
+          },
+          "Coefficient_Structure": {
+            "value": "Inferred"
+          },
+          "Coefficient_Width": {
+            "value": "16"
+          },
+          "ColumnConfig": {
+            "value": "8"
+          },
+          "Filter_Architecture": {
+            "value": "Systolic_Multiply_Accumulate"
+          },
+          "Output_Rounding_Mode": {
+            "value": "Truncate_LSBs"
+          },
+          "Output_Width": {
+            "value": "16"
+          },
+          "Quantization": {
+            "value": "Integer_Coefficients"
+          },
+          "RateSpecification": {
+            "value": "Input_Sample_Period"
+          },
+          "SamplePeriod": {
+            "value": "128"
+          }
+        }
+      },
+      "fir_compiler_3_I": {
+        "vlnv": "xilinx.com:ip:fir_compiler:7.2",
+        "ip_revision": "23",
+        "xci_name": "Signal_Proc_Pipeline_fir_compiler_3_0",
+        "xci_path": "ip\\Signal_Proc_Pipeline_fir_compiler_3_0\\Signal_Proc_Pipeline_fir_compiler_3_0.xci",
+        "inst_hier_path": "fir_compiler_3_I",
+        "parameters": {
+          "CoefficientSource": {
+            "value": "COE_File"
+          },
+          "Coefficient_File": {
+            "value": "../../../../Matlab/Signal/LFM_matched_I.coe"
+          },
+          "Coefficient_Fractional_Bits": {
+            "value": "0"
+          },
+          "Coefficient_Sets": {
+            "value": "1"
+          },
+          "Coefficient_Sign": {
+            "value": "Signed"
+          },
+          "Coefficient_Structure": {
+            "value": "Inferred"
+          },
+          "Coefficient_Width": {
+            "value": "16"
+          },
+          "ColumnConfig": {
+            "value": "8"
+          },
+          "Filter_Architecture": {
+            "value": "Systolic_Multiply_Accumulate"
+          },
+          "Output_Rounding_Mode": {
+            "value": "Truncate_LSBs"
+          },
+          "Output_Width": {
+            "value": "16"
+          },
+          "Quantization": {
+            "value": "Integer_Coefficients"
+          },
+          "RateSpecification": {
+            "value": "Input_Sample_Period"
+          },
+          "SamplePeriod": {
+            "value": "128"
+          }
+        }
+      },
+      "c_addsub_1": {
+        "vlnv": "xilinx.com:ip:c_addsub:12.0",
+        "ip_revision": "19",
+        "xci_name": "Signal_Proc_Pipeline_c_addsub_1_0",
+        "xci_path": "ip\\Signal_Proc_Pipeline_c_addsub_1_0\\Signal_Proc_Pipeline_c_addsub_1_0.xci",
+        "inst_hier_path": "c_addsub_1",
+        "parameters": {
+          "A_Width": {
+            "value": "16"
+          },
+          "B_Value": {
+            "value": "0000000000000000"
+          },
+          "B_Width": {
+            "value": "16"
+          },
+          "CE": {
+            "value": "false"
+          },
+          "Latency": {
+            "value": "1"
+          },
+          "Out_Width": {
+            "value": "17"
+          }
+        }
+      },
+      "util_vector_logic_0": {
+        "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+        "ip_revision": "4",
+        "xci_name": "Signal_Proc_Pipeline_util_vector_logic_0_0",
+        "xci_path": "ip\\Signal_Proc_Pipeline_util_vector_logic_0_0\\Signal_Proc_Pipeline_util_vector_logic_0_0.xci",
+        "inst_hier_path": "util_vector_logic_0",
+        "parameters": {
+          "C_SIZE": {
+            "value": "1"
+          }
+        }
+      },
+      "util_vector_logic_1": {
+        "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+        "ip_revision": "4",
+        "xci_name": "Signal_Proc_Pipeline_util_vector_logic_1_0",
+        "xci_path": "ip\\Signal_Proc_Pipeline_util_vector_logic_1_0\\Signal_Proc_Pipeline_util_vector_logic_1_0.xci",
+        "inst_hier_path": "util_vector_logic_1",
+        "parameters": {
+          "C_SIZE": {
+            "value": "1"
+          }
+        }
+      }
+    },
+    "nets": {
+      "c_addsub_0_S": {
+        "ports": [
+          "c_addsub_0/S",
+          "Subtract"
+        ]
+      },
+      "c_addsub_1_S": {
+        "ports": [
+          "c_addsub_1/S",
+          "Add"
+        ]
+      },
+      "clk_1": {
+        "ports": [
+          "clk",
+          "fir_compiler_0_I/aclk",
+          "fir_compiler_1_Q/aclk",
+          "fir_compiler_2_Q/aclk",
+          "fir_compiler_3_I/aclk",
+          "c_addsub_0/CLK",
+          "c_addsub_1/CLK"
+        ]
+      },
+      "fir_compiler_0_I_s_axis_data_tready": {
+        "ports": [
+          "fir_compiler_0_I/s_axis_data_tready",
+          "util_vector_logic_0/Op1"
+        ]
+      },
+      "fir_compiler_0_m_axis_data_tdata": {
+        "ports": [
+          "fir_compiler_0_I/m_axis_data_tdata",
+          "c_addsub_0/A"
+        ]
+      },
+      "fir_compiler_1_Q_s_axis_data_tready": {
+        "ports": [
+          "fir_compiler_1_Q/s_axis_data_tready",
+          "util_vector_logic_0/Op2"
+        ]
+      },
+      "fir_compiler_1_m_axis_data_tdata": {
+        "ports": [
+          "fir_compiler_1_Q/m_axis_data_tdata",
+          "c_addsub_0/B"
+        ]
+      },
+      "fir_compiler_2_Q_s_axis_data_tready": {
+        "ports": [
+          "fir_compiler_2_Q/s_axis_data_tready",
+          "util_vector_logic_1/Op1"
+        ]
+      },
+      "fir_compiler_2_m_axis_data_tdata": {
+        "ports": [
+          "fir_compiler_2_Q/m_axis_data_tdata",
+          "c_addsub_1/A"
+        ]
+      },
+      "fir_compiler_3_I_s_axis_data_tready": {
+        "ports": [
+          "fir_compiler_3_I/s_axis_data_tready",
+          "util_vector_logic_1/Op2"
+        ]
+      },
+      "fir_compiler_3_m_axis_data_tdata": {
+        "ports": [
+          "fir_compiler_3_I/m_axis_data_tdata",
+          "c_addsub_1/B"
+        ]
+      },
+      "s_axis_data_tdata_I_1": {
+        "ports": [
+          "s_axis_data_tdata_I",
+          "fir_compiler_0_I/s_axis_data_tdata",
+          "fir_compiler_1_Q/s_axis_data_tdata"
+        ]
+      },
+      "s_axis_data_tdata_Q_1": {
+        "ports": [
+          "s_axis_data_tdata_Q",
+          "fir_compiler_2_Q/s_axis_data_tdata",
+          "fir_compiler_3_I/s_axis_data_tdata"
+        ]
+      },
+      "s_axis_data_tvalid_1": {
+        "ports": [
+          "s_axis_data_tvalid",
+          "fir_compiler_0_I/s_axis_data_tvalid",
+          "fir_compiler_1_Q/s_axis_data_tvalid",
+          "fir_compiler_2_Q/s_axis_data_tvalid",
+          "fir_compiler_3_I/s_axis_data_tvalid"
+        ]
+      },
+      "util_vector_logic_0_Res": {
+        "ports": [
+          "util_vector_logic_0/Res",
+          "tready_I"
+        ]
+      },
+      "util_vector_logic_1_Res": {
+        "ports": [
+          "util_vector_logic_1/Res",
+          "tready_Q"
+        ]
+      }
+    }
+  }
+}

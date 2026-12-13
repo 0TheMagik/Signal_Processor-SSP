@@ -1,0 +1,42 @@
+// Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+// Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+// -------------------------------------------------------------------------------
+
+`timescale 1 ps / 1 ps
+
+(* BLOCK_STUB = "true" *)
+module Signal_Proc_Pipeline (
+  clk,
+  Subtract,
+  Add,
+  s_axis_data_tdata_I,
+  s_axis_data_tvalid,
+  s_axis_data_tdata_Q,
+  tready_I,
+  tready_Q
+);
+
+  (* X_INTERFACE_IGNORE = "true" *)
+  input clk;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 DATA.SUBTRACT DATA" *)
+  (* X_INTERFACE_MODE = "master DATA.SUBTRACT" *)
+  (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DATA.SUBTRACT, LAYERED_METADATA xilinx.com:interface:datatypes:1.0 {DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum {} maximum {}} value 17} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 17}" *)
+  output [16:0]Subtract;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 DATA.ADD DATA" *)
+  (* X_INTERFACE_MODE = "master DATA.ADD" *)
+  (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DATA.ADD, LAYERED_METADATA xilinx.com:interface:datatypes:1.0 {DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum {} maximum {}} value 17} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 17}" *)
+  output [16:0]Add;
+  (* X_INTERFACE_IGNORE = "true" *)
+  input [15:0]s_axis_data_tdata_I;
+  (* X_INTERFACE_IGNORE = "true" *)
+  input s_axis_data_tvalid;
+  (* X_INTERFACE_IGNORE = "true" *)
+  input [15:0]s_axis_data_tdata_Q;
+  (* X_INTERFACE_IGNORE = "true" *)
+  output [0:0]tready_I;
+  (* X_INTERFACE_IGNORE = "true" *)
+  output [0:0]tready_Q;
+
+  // stub module has no contents
+
+endmodule
