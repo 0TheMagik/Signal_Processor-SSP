@@ -11,29 +11,44 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="38.941666 us"></ZoomStartTime>
-      <ZoomEndTime time="108.641667 us"></ZoomEndTime>
-      <Cursor1Time time="97.025000 us"></Cursor1Time>
+      <ZoomStartTime time="0.020445000 ms"></ZoomStartTime>
+      <ZoomEndTime time="12.680445001 ms"></ZoomEndTime>
+      <Cursor1Time time="10.480445000 ms"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="276"></NameColumnWidth>
-      <ValueColumnWidth column_width="116"></ValueColumnWidth>
+      <ValueColumnWidth column_width="112"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="14" />
+   <WVObjectSize size="13" />
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/clk" type="logic">
       <obj_property name="ElementShortName">clk</obj_property>
       <obj_property name="ObjectShortName">clk</obj_property>
    </wvobject>
-   <wvobject fp_name="/tb_Signal_Proc_Pipeline/s_axis_data_tdata" type="array">
-      <obj_property name="ElementShortName">s_axis_data_tdata[15:0]</obj_property>
-      <obj_property name="ObjectShortName">s_axis_data_tdata[15:0]</obj_property>
+   <wvobject fp_name="/tb_Signal_Proc_Pipeline/s_axis_data_tvalid" type="logic">
+      <obj_property name="ElementShortName">s_axis_data_tvalid</obj_property>
+      <obj_property name="ObjectShortName">s_axis_data_tvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_Signal_Proc_Pipeline/s_axis_data_tdata_I" type="array">
+      <obj_property name="ElementShortName">s_axis_data_tdata_I[15:0]</obj_property>
+      <obj_property name="ObjectShortName">s_axis_data_tdata_I[15:0]</obj_property>
       <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
       <obj_property name="CellHeight">100</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
    </wvobject>
-   <wvobject fp_name="/tb_Signal_Proc_Pipeline/s_axis_data_tvalid" type="logic">
-      <obj_property name="ElementShortName">s_axis_data_tvalid</obj_property>
-      <obj_property name="ObjectShortName">s_axis_data_tvalid</obj_property>
+   <wvobject fp_name="/tb_Signal_Proc_Pipeline/s_axis_data_tdata_Q" type="array">
+      <obj_property name="ElementShortName">s_axis_data_tdata_Q[15:0]</obj_property>
+      <obj_property name="ObjectShortName">s_axis_data_tdata_Q[15:0]</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_Signal_Proc_Pipeline/tready_I" type="array">
+      <obj_property name="ElementShortName">tready_I[0:0]</obj_property>
+      <obj_property name="ObjectShortName">tready_I[0:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_Signal_Proc_Pipeline/tready_Q" type="array">
+      <obj_property name="ElementShortName">tready_Q[0:0]</obj_property>
+      <obj_property name="ObjectShortName">tready_Q[0:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/Add" type="array">
       <obj_property name="ElementShortName">Add[16:0]</obj_property>
@@ -49,29 +64,13 @@
       <obj_property name="CellHeight">100</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
    </wvobject>
-   <wvobject fp_name="/tb_Signal_Proc_Pipeline/fd_in" type="array">
-      <obj_property name="ElementShortName">fd_in[31:0]</obj_property>
-      <obj_property name="ObjectShortName">fd_in[31:0]</obj_property>
-   </wvobject>
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/fd_out" type="array">
       <obj_property name="ElementShortName">fd_out[31:0]</obj_property>
       <obj_property name="ObjectShortName">fd_out[31:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/tb_Signal_Proc_Pipeline/status" type="array">
-      <obj_property name="ElementShortName">status[31:0]</obj_property>
-      <obj_property name="ObjectShortName">status[31:0]</obj_property>
-   </wvobject>
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/sample_cnt" type="array">
       <obj_property name="ElementShortName">sample_cnt[31:0]</obj_property>
       <obj_property name="ObjectShortName">sample_cnt[31:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_Signal_Proc_Pipeline/file_I" type="array">
-      <obj_property name="ElementShortName">file_I[15:0]</obj_property>
-      <obj_property name="ObjectShortName">file_I[15:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_Signal_Proc_Pipeline/file_Q" type="array">
-      <obj_property name="ElementShortName">file_Q[15:0]</obj_property>
-      <obj_property name="ObjectShortName">file_Q[15:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/CLK_PERIOD" type="array">
       <obj_property name="ElementShortName">CLK_PERIOD[31:0]</obj_property>
