@@ -11,15 +11,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="0.020445000 ms"></ZoomStartTime>
-      <ZoomEndTime time="12.680445001 ms"></ZoomEndTime>
-      <Cursor1Time time="10.480445000 ms"></Cursor1Time>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="323.500001 us"></ZoomEndTime>
+      <Cursor1Time time="28.035000 us"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="276"></NameColumnWidth>
-      <ValueColumnWidth column_width="112"></ValueColumnWidth>
+      <ValueColumnWidth column_width="108"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="13" />
+   <WVObjectSize size="14" />
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/clk" type="logic">
       <obj_property name="ElementShortName">clk</obj_property>
       <obj_property name="ObjectShortName">clk</obj_property>
@@ -51,15 +51,15 @@
       <obj_property name="ObjectShortName">tready_Q[0:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/Add" type="array">
-      <obj_property name="ElementShortName">Add[16:0]</obj_property>
-      <obj_property name="ObjectShortName">Add[16:0]</obj_property>
+      <obj_property name="ElementShortName">Add[23:0]</obj_property>
+      <obj_property name="ObjectShortName">Add[23:0]</obj_property>
       <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
       <obj_property name="CellHeight">100</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/Subtract" type="array">
-      <obj_property name="ElementShortName">Subtract[16:0]</obj_property>
-      <obj_property name="ObjectShortName">Subtract[16:0]</obj_property>
+      <obj_property name="ElementShortName">Subtract[23:0]</obj_property>
+      <obj_property name="ObjectShortName">Subtract[23:0]</obj_property>
       <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
       <obj_property name="CellHeight">100</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
@@ -81,10 +81,14 @@
       <obj_property name="ObjectShortName">NUM_SAMPLES[31:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/uut/Signal_Proc_Pipeline_i/fir_compiler_0_I/m_axis_data_tdata" type="array">
-      <obj_property name="ElementShortName">m_axis_data_tdata[15:0]</obj_property>
-      <obj_property name="ObjectShortName">m_axis_data_tdata[15:0]</obj_property>
+      <obj_property name="ElementShortName">m_axis_data_tdata[47:0]</obj_property>
+      <obj_property name="ObjectShortName">m_axis_data_tdata[47:0]</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
       <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
       <obj_property name="CellHeight">100</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_Signal_Proc_Pipeline/m_axis_data_tvalid" type="logic">
+      <obj_property name="ElementShortName">m_axis_data_tvalid</obj_property>
+      <obj_property name="ObjectShortName">m_axis_data_tvalid</obj_property>
    </wvobject>
 </wave_config>

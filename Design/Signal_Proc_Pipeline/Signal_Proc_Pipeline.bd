@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x524AB855AFC6BECF",
+      "boundary_crc": "0x24B72E5C4065B516",
       "device": "xc7z010clg400-1",
       "name": "Signal_Proc_Pipeline",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
@@ -17,47 +17,14 @@
       "fir_compiler_3_I": "",
       "c_addsub_1": "",
       "util_vector_logic_0": "",
-      "util_vector_logic_1": ""
+      "util_vector_logic_1": "",
+      "util_vector_logic_2": "",
+      "util_vector_logic_3": "",
+      "util_vector_logic_4": ""
     },
     "ports": {
       "clk": {
         "direction": "I"
-      },
-      "Subtract": {
-        "type": "data",
-        "direction": "O",
-        "left": "16",
-        "right": "0",
-        "parameters": {
-          "LAYERED_METADATA": {
-            "value": [
-              "xilinx.com:interface:datatypes:1.0 {",
-              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
-              "{} maximum {}} value 17} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
-              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 17",
-              "}"
-            ],
-            "value_src": "ip_prop"
-          }
-        }
-      },
-      "Add": {
-        "type": "data",
-        "direction": "O",
-        "left": "16",
-        "right": "0",
-        "parameters": {
-          "LAYERED_METADATA": {
-            "value": [
-              "xilinx.com:interface:datatypes:1.0 {",
-              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
-              "{} maximum {}} value 17} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
-              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 17",
-              "}"
-            ],
-            "value_src": "ip_prop"
-          }
-        }
       },
       "s_axis_data_tdata_I": {
         "direction": "I",
@@ -101,6 +68,57 @@
             "value_src": "ip_prop"
           }
         }
+      },
+      "m_axis_data_tvalid": {
+        "direction": "O",
+        "left": "0",
+        "right": "0",
+        "parameters": {
+          "PortType": {
+            "value": "undef",
+            "value_src": "ip_prop"
+          },
+          "PortType.PROP_SRC": {
+            "value": "false",
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "Add": {
+        "type": "data",
+        "direction": "O",
+        "left": "47",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": [
+              "xilinx.com:interface:datatypes:1.0 {",
+              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
+              "{} maximum {}} value 48} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
+              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 48",
+              "}"
+            ],
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "Subtract": {
+        "type": "data",
+        "direction": "O",
+        "left": "47",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": [
+              "xilinx.com:interface:datatypes:1.0 {",
+              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
+              "{} maximum {}} value 48} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
+              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 48",
+              "}"
+            ],
+            "value_src": "ip_prop"
+          }
+        }
       }
     },
     "components": {
@@ -136,7 +154,7 @@
             "value": "16"
           },
           "ColumnConfig": {
-            "value": "8"
+            "value": "16"
           },
           "Decimation_Rate": {
             "value": "1"
@@ -157,10 +175,10 @@
             "value": "1"
           },
           "Output_Rounding_Mode": {
-            "value": "Truncate_LSBs"
+            "value": "Full_Precision"
           },
           "Output_Width": {
-            "value": "16"
+            "value": "41"
           },
           "Quantization": {
             "value": "Integer_Coefficients"
@@ -169,7 +187,7 @@
             "value": "Input_Sample_Period"
           },
           "SamplePeriod": {
-            "value": "128"
+            "value": "64"
           },
           "Sample_Frequency": {
             "value": "0.001"
@@ -187,16 +205,16 @@
         "inst_hier_path": "c_addsub_0",
         "parameters": {
           "A_Width": {
-            "value": "16"
+            "value": "48"
           },
           "Add_Mode": {
             "value": "Subtract"
           },
           "B_Value": {
-            "value": "0000000000000000"
+            "value": "000000000000000000000000000000000000000000000000"
           },
           "B_Width": {
-            "value": "16"
+            "value": "48"
           },
           "CE": {
             "value": "false"
@@ -204,8 +222,11 @@
           "Latency": {
             "value": "1"
           },
+          "Latency_Configuration": {
+            "value": "Manual"
+          },
           "Out_Width": {
-            "value": "17"
+            "value": "48"
           }
         }
       },
@@ -244,7 +265,7 @@
             "value": "16"
           },
           "ColumnConfig": {
-            "value": "8"
+            "value": "16"
           },
           "DATA_Has_TLAST": {
             "value": "Not_Required"
@@ -259,10 +280,10 @@
             "value": "1"
           },
           "Output_Rounding_Mode": {
-            "value": "Truncate_LSBs"
+            "value": "Full_Precision"
           },
           "Output_Width": {
-            "value": "16"
+            "value": "41"
           },
           "Quantization": {
             "value": "Integer_Coefficients"
@@ -274,7 +295,7 @@
             "value": "Not_Required"
           },
           "SamplePeriod": {
-            "value": "128"
+            "value": "64"
           },
           "Sample_Frequency": {
             "value": "0.001"
@@ -291,6 +312,9 @@
         "xci_path": "ip\\Signal_Proc_Pipeline_fir_compiler_2_0\\Signal_Proc_Pipeline_fir_compiler_2_0.xci",
         "inst_hier_path": "fir_compiler_2_Q",
         "parameters": {
+          "Clock_Frequency": {
+            "value": "300.0"
+          },
           "CoefficientSource": {
             "value": "COE_File"
           },
@@ -313,16 +337,16 @@
             "value": "16"
           },
           "ColumnConfig": {
-            "value": "8"
+            "value": "16"
           },
           "Filter_Architecture": {
             "value": "Systolic_Multiply_Accumulate"
           },
           "Output_Rounding_Mode": {
-            "value": "Truncate_LSBs"
+            "value": "Full_Precision"
           },
           "Output_Width": {
-            "value": "16"
+            "value": "41"
           },
           "Quantization": {
             "value": "Integer_Coefficients"
@@ -331,7 +355,10 @@
             "value": "Input_Sample_Period"
           },
           "SamplePeriod": {
-            "value": "128"
+            "value": "64"
+          },
+          "Sample_Frequency": {
+            "value": "0.001"
           }
         }
       },
@@ -342,6 +369,9 @@
         "xci_path": "ip\\Signal_Proc_Pipeline_fir_compiler_3_0\\Signal_Proc_Pipeline_fir_compiler_3_0.xci",
         "inst_hier_path": "fir_compiler_3_I",
         "parameters": {
+          "Clock_Frequency": {
+            "value": "300.0"
+          },
           "CoefficientSource": {
             "value": "COE_File"
           },
@@ -364,16 +394,16 @@
             "value": "16"
           },
           "ColumnConfig": {
-            "value": "8"
+            "value": "16"
           },
           "Filter_Architecture": {
             "value": "Systolic_Multiply_Accumulate"
           },
           "Output_Rounding_Mode": {
-            "value": "Truncate_LSBs"
+            "value": "Full_Precision"
           },
           "Output_Width": {
-            "value": "16"
+            "value": "41"
           },
           "Quantization": {
             "value": "Integer_Coefficients"
@@ -382,7 +412,10 @@
             "value": "Input_Sample_Period"
           },
           "SamplePeriod": {
-            "value": "128"
+            "value": "64"
+          },
+          "Sample_Frequency": {
+            "value": "0.001"
           }
         }
       },
@@ -394,13 +427,13 @@
         "inst_hier_path": "c_addsub_1",
         "parameters": {
           "A_Width": {
-            "value": "16"
+            "value": "48"
           },
           "B_Value": {
-            "value": "0000000000000000"
+            "value": "000000000000000000000000000000000000000000000000"
           },
           "B_Width": {
-            "value": "16"
+            "value": "48"
           },
           "CE": {
             "value": "false"
@@ -408,8 +441,11 @@
           "Latency": {
             "value": "1"
           },
+          "Latency_Configuration": {
+            "value": "Manual"
+          },
           "Out_Width": {
-            "value": "17"
+            "value": "48"
           }
         }
       },
@@ -431,6 +467,42 @@
         "xci_name": "Signal_Proc_Pipeline_util_vector_logic_1_0",
         "xci_path": "ip\\Signal_Proc_Pipeline_util_vector_logic_1_0\\Signal_Proc_Pipeline_util_vector_logic_1_0.xci",
         "inst_hier_path": "util_vector_logic_1",
+        "parameters": {
+          "C_SIZE": {
+            "value": "1"
+          }
+        }
+      },
+      "util_vector_logic_2": {
+        "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+        "ip_revision": "4",
+        "xci_name": "Signal_Proc_Pipeline_util_vector_logic_2_0",
+        "xci_path": "ip\\Signal_Proc_Pipeline_util_vector_logic_2_0\\Signal_Proc_Pipeline_util_vector_logic_2_0.xci",
+        "inst_hier_path": "util_vector_logic_2",
+        "parameters": {
+          "C_SIZE": {
+            "value": "1"
+          }
+        }
+      },
+      "util_vector_logic_3": {
+        "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+        "ip_revision": "4",
+        "xci_name": "Signal_Proc_Pipeline_util_vector_logic_2_1",
+        "xci_path": "ip\\Signal_Proc_Pipeline_util_vector_logic_2_1\\Signal_Proc_Pipeline_util_vector_logic_2_1.xci",
+        "inst_hier_path": "util_vector_logic_3",
+        "parameters": {
+          "C_SIZE": {
+            "value": "1"
+          }
+        }
+      },
+      "util_vector_logic_4": {
+        "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+        "ip_revision": "4",
+        "xci_name": "Signal_Proc_Pipeline_util_vector_logic_2_2",
+        "xci_path": "ip\\Signal_Proc_Pipeline_util_vector_logic_2_2\\Signal_Proc_Pipeline_util_vector_logic_2_2.xci",
+        "inst_hier_path": "util_vector_logic_4",
         "parameters": {
           "C_SIZE": {
             "value": "1"
@@ -462,6 +534,12 @@
           "c_addsub_1/CLK"
         ]
       },
+      "fir_compiler_0_I_m_axis_data_tvalid": {
+        "ports": [
+          "fir_compiler_0_I/m_axis_data_tvalid",
+          "util_vector_logic_2/Op1"
+        ]
+      },
       "fir_compiler_0_I_s_axis_data_tready": {
         "ports": [
           "fir_compiler_0_I/s_axis_data_tready",
@@ -472,6 +550,12 @@
         "ports": [
           "fir_compiler_0_I/m_axis_data_tdata",
           "c_addsub_0/A"
+        ]
+      },
+      "fir_compiler_1_Q_m_axis_data_tvalid": {
+        "ports": [
+          "fir_compiler_1_Q/m_axis_data_tvalid",
+          "util_vector_logic_2/Op2"
         ]
       },
       "fir_compiler_1_Q_s_axis_data_tready": {
@@ -486,6 +570,12 @@
           "c_addsub_0/B"
         ]
       },
+      "fir_compiler_2_Q_m_axis_data_tvalid": {
+        "ports": [
+          "fir_compiler_2_Q/m_axis_data_tvalid",
+          "util_vector_logic_3/Op1"
+        ]
+      },
       "fir_compiler_2_Q_s_axis_data_tready": {
         "ports": [
           "fir_compiler_2_Q/s_axis_data_tready",
@@ -496,6 +586,12 @@
         "ports": [
           "fir_compiler_2_Q/m_axis_data_tdata",
           "c_addsub_1/A"
+        ]
+      },
+      "fir_compiler_3_I_m_axis_data_tvalid": {
+        "ports": [
+          "fir_compiler_3_I/m_axis_data_tvalid",
+          "util_vector_logic_3/Op2"
         ]
       },
       "fir_compiler_3_I_s_axis_data_tready": {
@@ -543,6 +639,24 @@
         "ports": [
           "util_vector_logic_1/Res",
           "tready_Q"
+        ]
+      },
+      "util_vector_logic_2_Res": {
+        "ports": [
+          "util_vector_logic_2/Res",
+          "util_vector_logic_4/Op1"
+        ]
+      },
+      "util_vector_logic_3_Res": {
+        "ports": [
+          "util_vector_logic_3/Res",
+          "util_vector_logic_4/Op2"
+        ]
+      },
+      "util_vector_logic_4_Res": {
+        "ports": [
+          "util_vector_logic_4/Res",
+          "m_axis_data_tvalid"
         ]
       }
     }

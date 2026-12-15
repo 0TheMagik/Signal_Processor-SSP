@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.2.2 (win64) Build 6060944 Thu Mar 06 19:10:01 MST 2025
-//Date        : Sun Dec 13 21:25:03 2026
+//Date        : Tue Dec 15 00:21:21 2026
 //Host        : OCPCBench running 64-bit major release  (build 9200)
 //Command     : generate_target Signal_Proc_Pipeline_wrapper.bd
 //Design      : Signal_Proc_Pipeline_wrapper
@@ -14,23 +14,26 @@ module Signal_Proc_Pipeline_wrapper
    (Add,
     Subtract,
     clk,
+    m_axis_data_tvalid,
     s_axis_data_tdata_I,
     s_axis_data_tdata_Q,
     s_axis_data_tvalid,
     tready_I,
     tready_Q);
-  output [16:0]Add;
-  output [16:0]Subtract;
+  output [47:0]Add;
+  output [47:0]Subtract;
   input clk;
+  output [0:0]m_axis_data_tvalid;
   input [15:0]s_axis_data_tdata_I;
   input [15:0]s_axis_data_tdata_Q;
   input s_axis_data_tvalid;
   output [0:0]tready_I;
   output [0:0]tready_Q;
 
-  wire [16:0]Add;
-  wire [16:0]Subtract;
+  wire [47:0]Add;
+  wire [47:0]Subtract;
   wire clk;
+  wire [0:0]m_axis_data_tvalid;
   wire [15:0]s_axis_data_tdata_I;
   wire [15:0]s_axis_data_tdata_Q;
   wire s_axis_data_tvalid;
@@ -41,6 +44,7 @@ module Signal_Proc_Pipeline_wrapper
        (.Add(Add),
         .Subtract(Subtract),
         .clk(clk),
+        .m_axis_data_tvalid(m_axis_data_tvalid),
         .s_axis_data_tdata_I(s_axis_data_tdata_I),
         .s_axis_data_tdata_Q(s_axis_data_tdata_Q),
         .s_axis_data_tvalid(s_axis_data_tvalid),

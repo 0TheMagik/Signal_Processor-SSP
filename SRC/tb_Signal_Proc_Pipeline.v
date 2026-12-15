@@ -33,8 +33,9 @@ module tb_Signal_Proc_Pipeline;
     reg                s_axis_data_tvalid;
     wire [0:0]         tready_I;
     wire [0:0]         tready_Q;
-    wire signed [16:0] Add;
-    wire signed [16:0] Subtract;
+    wire [0:0]         m_axis_data_tvalid;
+    wire signed [47:0] Add;
+    wire signed [47:0] Subtract;
 
     // Array memori untuk menyimpan 8192 sampel 16-bit signed (I dan Q)
     reg signed [15:0] mem_I [0:NUM_SAMPLES-1];
@@ -49,6 +50,7 @@ module tb_Signal_Proc_Pipeline;
         .Add                 (Add),
         .Subtract            (Subtract),
         .clk                 (clk),
+        .m_axis_data_tvalid  (m_axis_data_tvalid),
         .s_axis_data_tdata_I (s_axis_data_tdata_I),
         .s_axis_data_tdata_Q (s_axis_data_tdata_Q),
         .s_axis_data_tvalid  (s_axis_data_tvalid),
@@ -104,11 +106,23 @@ module tb_Signal_Proc_Pipeline;
         $finish;
     end
 
-    // 6. Rekam Output (Add dan Subtract) pada setiap rising edge clock
+
+    // 6. Rekam Output (Add dan Subtract) HANYA saat data valid (delay 5 clock)
+    reg m_axis_tvalid_d1; // Penunda 1 clock untuk menyamakan latensi c_addsub
+
     always @(posedge clk) begin
-        if (fd_out != 0) begin
+        m_axis_tvalid_d1 <= m_axis_data_tvalid;
+        if (fd_out != 0 && m_axis_tvalid_d1) begin
             $fwrite(fd_out, "%0d %0d\n", Add, Subtract);
         end
     end
+//    reg [3:0] m_axis_tvalid_sr = 4'b0000; // Shift register penunda 5 clock
+
+//    always @(posedge clk) begin
+//        m_axis_tvalid_sr <= {m_axis_tvalid_sr[2:0], m_axis_data_tvalid};
+//        if (fd_out != 0 && m_axis_tvalid_sr[3]) begin
+//            $fwrite(fd_out, "%0d %0d\n", Add, Subtract);
+//        end
+//    end
 
 endmodule

@@ -1,13 +1,13 @@
 {
-   "ActiveEmotionalView":"No Loops",
+   "ActiveEmotionalView":"Default View",
    "Addressing View_Layers":"/c_addsub_0_S:false|/c_addsub_1_S:false|",
    "Addressing View_ScaleFactor":"0.8",
    "Addressing View_TopLeft":"-399,-49",
    "Color Coded_ScaleFactor":"0.994003",
    "Color Coded_TopLeft":"-227,1",
    "Default View_Layers":"/c_addsub_0_S:true|/c_addsub_1_S:true|",
-   "Default View_ScaleFactor":"1.0",
-   "Default View_TopLeft":"-143,-325",
+   "Default View_ScaleFactor":"0.622334",
+   "Default View_TopLeft":"-413,-270",
    "Display-PortTypeData":"true",
    "Display-PortTypeOthers":"true",
    "ExpandedHierarchyInLayout":"",
@@ -20,64 +20,93 @@
 #  -string -flagsOSRD
 preplace port port-id_clk -pg 1 -lvl 0 -x -20 -y 50 -defaultsOSRD
 preplace port port-id_s_axis_data_tvalid -pg 1 -lvl 0 -x -20 -y 110 -defaultsOSRD
-preplace portBus Subtract -pg 1 -lvl 4 -x 1150 -y 80 -defaultsOSRD
-preplace portBus Add -pg 1 -lvl 4 -x 1150 -y 320 -defaultsOSRD
 preplace portBus s_axis_data_tdata_I -pg 1 -lvl 0 -x -20 -y 200 -defaultsOSRD
 preplace portBus s_axis_data_tdata_Q -pg 1 -lvl 0 -x -20 -y 440 -defaultsOSRD
-preplace portBus tready_I -pg 1 -lvl 4 -x 1150 -y 830 -defaultsOSRD
-preplace portBus tready_Q -pg 1 -lvl 4 -x 1150 -y 960 -defaultsOSRD
-preplace inst fir_compiler_0_I -pg 1 -lvl 1 -x 350 -y -20 -defaultsOSRD -pinDir S_AXIS_DATA left -pinY S_AXIS_DATA 20L -pinDir S_AXIS_DATA.s_axis_data_tdata left -pinY S_AXIS_DATA.s_axis_data_tdata 40L -pinDir S_AXIS_DATA.s_axis_data_tready left -pinY S_AXIS_DATA.s_axis_data_tready 60L -pinDir S_AXIS_DATA.s_axis_data_tvalid left -pinY S_AXIS_DATA.s_axis_data_tvalid 80L -pinDir M_AXIS_DATA right -pinY M_AXIS_DATA 20R -pinDir M_AXIS_DATA.m_axis_data_tdata right -pinY M_AXIS_DATA.m_axis_data_tdata 40R -pinDir aclk left -pinY aclk 100L
-preplace inst c_addsub_0 -pg 1 -lvl 3 -x 1020 -y 60 -defaultsOSRD -pinBusDir A left -pinBusY A -10L -pinBusDir B left -pinBusY B 110L -pinDir CLK left -pinY CLK 130L -pinBusDir S right -pinBusY S 20R
+preplace portBus tready_I -pg 1 -lvl 4 -x 1240 -y 830 -defaultsOSRD
+preplace portBus tready_Q -pg 1 -lvl 4 -x 1240 -y 960 -defaultsOSRD
+preplace portBus Add -pg 1 -lvl 4 -x 1240 -y 410 -defaultsOSRD
+preplace portBus Subtract -pg 1 -lvl 4 -x 1240 -y 80 -defaultsOSRD
+preplace inst fir_compiler_0_I -pg 1 -lvl 1 -x 350 -y -20 -defaultsOSRD -pinDir S_AXIS_DATA left -pinY S_AXIS_DATA 20L -pinDir S_AXIS_DATA.s_axis_data_tdata left -pinY S_AXIS_DATA.s_axis_data_tdata 40L -pinDir S_AXIS_DATA.s_axis_data_tready left -pinY S_AXIS_DATA.s_axis_data_tready 60L -pinDir S_AXIS_DATA.s_axis_data_tvalid left -pinY S_AXIS_DATA.s_axis_data_tvalid 80L -pinDir M_AXIS_DATA right -pinY M_AXIS_DATA 20R -pinDir M_AXIS_DATA.m_axis_data_tdata right -pinY M_AXIS_DATA.m_axis_data_tdata 40R -pinDir M_AXIS_DATA.m_axis_data_tvalid right -pinY M_AXIS_DATA.m_axis_data_tvalid 60R -pinDir aclk left -pinY aclk 100L
+preplace inst c_addsub_0 -pg 1 -lvl 3 -x 1070 -y 60 -defaultsOSRD -pinBusDir A left -pinBusY A -10L -pinBusDir B left -pinBusY B 110L -pinBusDir S right -pinBusY S 20R
 preplace inst fir_compiler_1_Q -pg 1 -lvl 1 -x 350 -y 160 -defaultsOSRD -pinDir S_AXIS_DATA left -pinY S_AXIS_DATA 20L -pinDir S_AXIS_DATA.s_axis_data_tdata left -pinY S_AXIS_DATA.s_axis_data_tdata 40L -pinDir S_AXIS_DATA.s_axis_data_tready left -pinY S_AXIS_DATA.s_axis_data_tready 60L -pinDir S_AXIS_DATA.s_axis_data_tvalid left -pinY S_AXIS_DATA.s_axis_data_tvalid 80L -pinDir M_AXIS_DATA right -pinY M_AXIS_DATA 20R -pinDir M_AXIS_DATA.m_axis_data_tdata right -pinY M_AXIS_DATA.m_axis_data_tdata 40R -pinDir aclk left -pinY aclk 100L
 preplace inst fir_compiler_2_Q -pg 1 -lvl 1 -x 350 -y 360 -defaultsOSRD -pinDir S_AXIS_DATA left -pinY S_AXIS_DATA 20L -pinDir S_AXIS_DATA.s_axis_data_tdata left -pinY S_AXIS_DATA.s_axis_data_tdata 40L -pinDir S_AXIS_DATA.s_axis_data_tready left -pinY S_AXIS_DATA.s_axis_data_tready 60L -pinDir S_AXIS_DATA.s_axis_data_tvalid left -pinY S_AXIS_DATA.s_axis_data_tvalid 80L -pinDir M_AXIS_DATA right -pinY M_AXIS_DATA 20R -pinDir M_AXIS_DATA.m_axis_data_tdata right -pinY M_AXIS_DATA.m_axis_data_tdata 40R -pinDir aclk left -pinY aclk 100L
-preplace inst fir_compiler_3_I -pg 1 -lvl 1 -x 350 -y 580 -defaultsOSRD -pinDir S_AXIS_DATA left -pinY S_AXIS_DATA 20L -pinDir S_AXIS_DATA.s_axis_data_tdata left -pinY S_AXIS_DATA.s_axis_data_tdata 40L -pinDir S_AXIS_DATA.s_axis_data_tready left -pinY S_AXIS_DATA.s_axis_data_tready 60L -pinDir S_AXIS_DATA.s_axis_data_tvalid left -pinY S_AXIS_DATA.s_axis_data_tvalid 80L -pinDir M_AXIS_DATA right -pinY M_AXIS_DATA 20R -pinDir M_AXIS_DATA.m_axis_data_tdata right -pinY M_AXIS_DATA.m_axis_data_tdata 40R -pinDir M_AXIS_DATA.m_axis_data_tvalid right -pinY M_AXIS_DATA.m_axis_data_tvalid 60R -pinDir aclk left -pinY aclk 100L
-preplace inst c_addsub_1 -pg 1 -lvl 3 -x 1020 -y 390 -defaultsOSRD -pinBusDir A left -pinBusY A 20L -pinBusDir B left -pinBusY B 140L -pinDir CLK left -pinY CLK 160L -pinBusDir S right -pinBusY S 20R
-preplace inst util_vector_logic_0 -pg 1 -lvl 2 -x 760 -y 810 -swap {1 0 2} -defaultsOSRD -pinBusDir Op1 left -pinBusY Op1 40L -pinBusDir Op2 left -pinBusY Op2 20L -pinBusDir Res right -pinBusY Res 20R
-preplace inst util_vector_logic_1 -pg 1 -lvl 2 -x 760 -y 940 -defaultsOSRD -pinBusDir Op1 left -pinBusY Op1 20L -pinBusDir Op2 left -pinBusY Op2 40L -pinBusDir Res right -pinBusY Res 20R
-preplace netloc c_addsub_0_S 1 3 1 NJ 80
-preplace netloc c_addsub_1_S 1 3 1 1110J 320n
-preplace netloc clk_1 1 0 3 70 740 N 740 930
+preplace inst fir_compiler_3_I -pg 1 -lvl 1 -x 350 -y 580 -defaultsOSRD -pinDir S_AXIS_DATA left -pinY S_AXIS_DATA 20L -pinDir S_AXIS_DATA.s_axis_data_tdata left -pinY S_AXIS_DATA.s_axis_data_tdata 40L -pinDir S_AXIS_DATA.s_axis_data_tready left -pinY S_AXIS_DATA.s_axis_data_tready 60L -pinDir S_AXIS_DATA.s_axis_data_tvalid left -pinY S_AXIS_DATA.s_axis_data_tvalid 80L -pinDir M_AXIS_DATA right -pinY M_AXIS_DATA 20R -pinDir M_AXIS_DATA.m_axis_data_tdata right -pinY M_AXIS_DATA.m_axis_data_tdata 40R -pinDir aclk left -pinY aclk 100L
+preplace inst c_addsub_1 -pg 1 -lvl 3 -x 1070 -y 390 -defaultsOSRD -pinBusDir A left -pinBusY A 20L -pinBusDir B left -pinBusY B 140L -pinBusDir S right -pinBusY S 20R
+preplace inst util_vector_logic_0 -pg 1 -lvl 2 -x 770 -y 810 -swap {1 0 2} -defaultsOSRD -pinBusDir Op1 left -pinBusY Op1 40L -pinBusDir Op2 left -pinBusY Op2 20L -pinBusDir Res right -pinBusY Res 20R
+preplace inst util_vector_logic_1 -pg 1 -lvl 2 -x 770 -y 940 -defaultsOSRD -pinBusDir Op1 left -pinBusY Op1 20L -pinBusDir Op2 left -pinBusY Op2 40L -pinBusDir Res right -pinBusY Res 20R
+preplace inst util_vector_logic_2 -pg 1 -lvl 2 -x 770 -y 1140 -defaultsOSRD -pinBusDir Op1 left -pinBusY Op1 20L -pinBusDir Op2 left -pinBusY Op2 40L -pinBusDir Res right -pinBusY Res 20R
+preplace inst util_vector_logic_3 -pg 1 -lvl 2 -x 770 -y 1320 -defaultsOSRD -pinBusDir Op1 left -pinBusY Op1 20L -pinBusDir Op2 left -pinBusY Op2 40L -pinBusDir Res right -pinBusY Res 20R
+preplace inst util_vector_logic_4 -pg 1 -lvl 3 -x 1070 -y 1220 -defaultsOSRD -pinBusDir Op1 left -pinBusY Op1 20L -pinBusDir Op2 left -pinBusY Op2 40L -pinBusDir Res right -pinBusY Res 20R
+preplace netloc clk_1 1 0 1 70 50n
+preplace netloc fir_compiler_0_I_s_axis_data_tready 1 0 2 130 540 550J
 preplace netloc fir_compiler_0_m_axis_data_tdata 1 1 2 590 50 N
+preplace netloc fir_compiler_1_Q_s_axis_data_tready 1 0 2 150 320 590
 preplace netloc fir_compiler_1_m_axis_data_tdata 1 1 2 590 170 N
+preplace netloc fir_compiler_2_Q_s_axis_data_tready 1 0 2 150 520 570
 preplace netloc fir_compiler_2_m_axis_data_tdata 1 1 2 550 410 N
-preplace netloc fir_compiler_3_m_axis_data_tdata 1 1 2 610 510 910
-preplace netloc s_axis_data_tvalid_1 1 0 1 110 60n
+preplace netloc fir_compiler_3_I_s_axis_data_tready 1 0 2 150 980 N
+preplace netloc fir_compiler_3_m_axis_data_tdata 1 1 2 610 510 920
 preplace netloc s_axis_data_tdata_I_1 1 0 1 90 20n
 preplace netloc s_axis_data_tdata_Q_1 1 0 1 90 400n
-preplace netloc fir_compiler_0_I_s_axis_data_tready 1 0 2 130 540 550J
-preplace netloc fir_compiler_1_Q_s_axis_data_tready 1 0 2 150 320 590
-preplace netloc fir_compiler_2_Q_s_axis_data_tready 1 0 2 150 520 570
-preplace netloc fir_compiler_3_I_s_axis_data_tready 1 0 2 150 980 N
+preplace netloc s_axis_data_tvalid_1 1 0 1 110 60n
 preplace netloc util_vector_logic_0_Res 1 2 2 NJ 830 N
 preplace netloc util_vector_logic_1_Res 1 2 2 NJ 960 N
-levelinfo -pg 1 -20 350 760 1020 1150
-pagesize -pg 1 -db -bbox -sgen -240 -90 1290 1040
+preplace netloc c_addsub_1_S 1 3 1 N 410
+preplace netloc c_addsub_0_S 1 3 1 N 80
+levelinfo -pg 1 -20 350 770 1070 1240
+pagesize -pg 1 -db -bbox -sgen -250 -130 1380 1420
 ",
-   "No Loops_ScaleFactor":"0.717936",
-   "No Loops_TopLeft":"-269,-14",
-   "Reduced Jogs_ScaleFactor":"0.994003",
-   "Reduced Jogs_TopLeft":"-212,-39",
+   "No Loops_ScaleFactor":"0.336499",
+   "No Loops_TopLeft":"-1025,-211",
+   "Reduced Jogs_ScaleFactor":"0.61188",
+   "Reduced Jogs_TopLeft":"275,431",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
 #  -string -flagsOSRD
-preplace port port-id_clk -pg 1 -lvl 0 -x -30 -y 50 -defaultsOSRD
-preplace port port-id_rst -pg 1 -lvl 0 -x -30 -y 210 -defaultsOSRD
-preplace portBus Subtract -pg 1 -lvl 3 -x 800 -y 100 -defaultsOSRD
-preplace portBus Add -pg 1 -lvl 3 -x 800 -y 330 -defaultsOSRD
-preplace inst fir_compiler_0_I -pg 1 -lvl 1 -x 250 -y 50 -defaultsOSRD
-preplace inst c_addsub_0 -pg 1 -lvl 2 -x 690 -y 110 -swap {1 2 0 3} -defaultsOSRD
-preplace inst fir_compiler_1_Q -pg 1 -lvl 1 -x 250 -y 170 -defaultsOSRD
-preplace inst fir_compiler_2_Q -pg 1 -lvl 1 -x 250 -y 290 -defaultsOSRD
+preplace port port-id_clk -pg 1 -lvl 0 -x -40 -y 50 -defaultsOSRD
+preplace port port-id_s_axis_data_tvalid -pg 1 -lvl 0 -x -40 -y 160 -defaultsOSRD
+preplace portBus s_axis_data_tdata_I -pg 1 -lvl 0 -x -40 -y 180 -defaultsOSRD
+preplace portBus s_axis_data_tdata_Q -pg 1 -lvl 0 -x -40 -y 460 -defaultsOSRD
+preplace portBus tready_I -pg 1 -lvl 4 -x 1200 -y 100 -defaultsOSRD
+preplace portBus tready_Q -pg 1 -lvl 4 -x 1200 -y 220 -defaultsOSRD
+preplace portBus m_axis_data_tvalid -pg 1 -lvl 4 -x 1200 -y 360 -defaultsOSRD
+preplace portBus Add -pg 1 -lvl 4 -x 1200 -y -60 -defaultsOSRD
+preplace portBus Subtract -pg 1 -lvl 4 -x 1200 -y -180 -defaultsOSRD
+preplace inst fir_compiler_0_I -pg 1 -lvl 1 -x 250 -y -130 -defaultsOSRD
+preplace inst c_addsub_0 -pg 1 -lvl 3 -x 1020 -y -180 -defaultsOSRD
+preplace inst fir_compiler_1_Q -pg 1 -lvl 1 -x 250 -y 50 -defaultsOSRD
+preplace inst fir_compiler_2_Q -pg 1 -lvl 1 -x 250 -y 230 -defaultsOSRD
 preplace inst fir_compiler_3_I -pg 1 -lvl 1 -x 250 -y 410 -defaultsOSRD
-preplace inst c_addsub_1 -pg 1 -lvl 2 -x 690 -y 330 -swap {1 2 0 3} -defaultsOSRD
-preplace netloc fir_compiler_0_m_axis_data_tdata 1 1 1 420 60n
-preplace netloc clk_1 1 0 2 80 -20 600
-preplace netloc fir_compiler_2_m_axis_data_tdata 1 1 1 420 300n
-preplace netloc fir_compiler_3_m_axis_data_tdata 1 1 1 420 350n
-preplace netloc fir_compiler_1_m_axis_data_tdata 1 1 1 420 130n
-preplace netloc c_addsub_0_S 1 2 1 780J 100n
-preplace netloc c_addsub_1_S 1 2 1 NJ 330
-levelinfo -pg 1 -30 250 690 800
-pagesize -pg 1 -db -bbox -sgen -100 -450 1520 480
+preplace inst c_addsub_1 -pg 1 -lvl 3 -x 1020 -y -40 -defaultsOSRD
+preplace inst util_vector_logic_0 -pg 1 -lvl 2 -x 700 -y 100 -swap {1 0 2} -defaultsOSRD
+preplace inst util_vector_logic_1 -pg 1 -lvl 2 -x 700 -y 220 -defaultsOSRD
+preplace inst util_vector_logic_2 -pg 1 -lvl 2 -x 700 -y 340 -defaultsOSRD
+preplace inst util_vector_logic_3 -pg 1 -lvl 2 -x 700 -y 460 -defaultsOSRD
+preplace inst util_vector_logic_4 -pg 1 -lvl 3 -x 1020 -y 360 -defaultsOSRD
+preplace netloc clk_1 1 0 3 -10 -260 N -260 870
+preplace netloc fir_compiler_0_I_s_axis_data_tready 1 0 2 20 -270 540J
+preplace netloc fir_compiler_0_m_axis_data_tdata 1 1 2 N -130 850
+preplace netloc fir_compiler_1_Q_s_axis_data_tready 1 0 2 30 -250 530J
+preplace netloc fir_compiler_1_m_axis_data_tdata 1 1 2 470 -70 860
+preplace netloc fir_compiler_2_Q_s_axis_data_tready 1 0 2 40 -240 520J
+preplace netloc fir_compiler_2_m_axis_data_tdata 1 1 2 490 -60 N
+preplace netloc fir_compiler_3_I_s_axis_data_tready 1 0 2 50 -230 500J
+preplace netloc fir_compiler_3_m_axis_data_tdata 1 1 2 510 -40 N
+preplace netloc s_axis_data_tdata_I_1 1 0 1 -20 -150n
+preplace netloc s_axis_data_tdata_Q_1 1 0 1 0 210n
+preplace netloc s_axis_data_tvalid_1 1 0 1 10 -110n
+preplace netloc util_vector_logic_0_Res 1 2 2 NJ 100 N
+preplace netloc util_vector_logic_1_Res 1 2 2 NJ 220 N
+preplace netloc util_vector_logic_2_Res 1 2 1 850 340n
+preplace netloc util_vector_logic_3_Res 1 2 1 870 370n
+preplace netloc fir_compiler_3_I_m_axis_data_tvalid 1 1 1 450 430n
+preplace netloc fir_compiler_2_Q_m_axis_data_tvalid 1 1 1 460 250n
+preplace netloc fir_compiler_1_Q_m_axis_data_tvalid 1 1 1 470 70n
+preplace netloc fir_compiler_0_I_m_axis_data_tvalid 1 1 1 480 -110n
+preplace netloc util_vector_logic_4_Res 1 3 1 N 360
+preplace netloc c_addsub_1_S 1 3 1 1170 -60n
+preplace netloc c_addsub_0_S 1 3 1 N -180
+levelinfo -pg 1 -40 250 700 1020 1200
+pagesize -pg 1 -db -bbox -sgen -260 -450 1520 1070
 "
 }
 0

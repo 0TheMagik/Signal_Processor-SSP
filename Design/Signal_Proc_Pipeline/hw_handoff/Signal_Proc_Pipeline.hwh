@@ -1,15 +1,15 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sun Dec 13 21:25:03 2026" VIVADOVERSION="2024.2.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Dec 15 00:21:21 2026" VIVADOVERSION="2024.2.2">
 
   <SYSTEMINFO ARCH="zynq" DEVICE="7z010" NAME="Signal_Proc_Pipeline" PACKAGE="clg400" SPEEDGRADE="-1"/>
 
   <EXTERNALPORTS>
-    <PORT DIR="O" LEFT="16" NAME="Add" RIGHT="0" SIGIS="data" SIGNAME="c_addsub_1_S">
+    <PORT DIR="O" LEFT="47" NAME="Add" RIGHT="0" SIGIS="data" SIGNAME="c_addsub_1_S">
       <CONNECTIONS>
         <CONNECTION INSTANCE="c_addsub_1" PORT="S"/>
       </CONNECTIONS>
     </PORT>
-    <PORT DIR="O" LEFT="16" NAME="Subtract" RIGHT="0" SIGIS="data" SIGNAME="c_addsub_0_S">
+    <PORT DIR="O" LEFT="47" NAME="Subtract" RIGHT="0" SIGIS="data" SIGNAME="c_addsub_0_S">
       <CONNECTIONS>
         <CONNECTION INSTANCE="c_addsub_0" PORT="S"/>
       </CONNECTIONS>
@@ -22,6 +22,11 @@
         <CONNECTION INSTANCE="fir_compiler_3_I" PORT="aclk"/>
         <CONNECTION INSTANCE="c_addsub_0" PORT="CLK"/>
         <CONNECTION INSTANCE="c_addsub_1" PORT="CLK"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="0" NAME="m_axis_data_tvalid" RIGHT="0" SIGIS="undef" SIGNAME="util_vector_logic_4_Res">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="util_vector_logic_4" PORT="Res"/>
       </CONNECTIONS>
     </PORT>
     <PORT DIR="I" LEFT="15" NAME="s_axis_data_tdata_I" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_s_axis_data_tdata_I">
@@ -67,13 +72,13 @@
         <PARAMETER NAME="C_ADD_MODE" VALUE="1"/>
         <PARAMETER NAME="C_AINIT_VAL" VALUE="0"/>
         <PARAMETER NAME="C_A_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_A_WIDTH" VALUE="16"/>
+        <PARAMETER NAME="C_A_WIDTH" VALUE="48"/>
         <PARAMETER NAME="C_BORROW_LOW" VALUE="1"/>
         <PARAMETER NAME="C_BYPASS_LOW" VALUE="0"/>
         <PARAMETER NAME="C_B_CONSTANT" VALUE="0"/>
         <PARAMETER NAME="C_B_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_B_VALUE" VALUE="0000000000000000"/>
-        <PARAMETER NAME="C_B_WIDTH" VALUE="16"/>
+        <PARAMETER NAME="C_B_VALUE" VALUE="000000000000000000000000000000000000000000000000"/>
+        <PARAMETER NAME="C_B_WIDTH" VALUE="48"/>
         <PARAMETER NAME="C_CE_OVERRIDES_BYPASS" VALUE="1"/>
         <PARAMETER NAME="C_CE_OVERRIDES_SCLR" VALUE="0"/>
         <PARAMETER NAME="C_HAS_BYPASS" VALUE="0"/>
@@ -85,19 +90,19 @@
         <PARAMETER NAME="C_HAS_SSET" VALUE="0"/>
         <PARAMETER NAME="C_IMPLEMENTATION" VALUE="0"/>
         <PARAMETER NAME="C_LATENCY" VALUE="1"/>
-        <PARAMETER NAME="C_OUT_WIDTH" VALUE="17"/>
+        <PARAMETER NAME="C_OUT_WIDTH" VALUE="48"/>
         <PARAMETER NAME="C_SCLR_OVERRIDES_SSET" VALUE="1"/>
         <PARAMETER NAME="C_SINIT_VAL" VALUE="0"/>
         <PARAMETER NAME="C_VERBOSITY" VALUE="0"/>
         <PARAMETER NAME="C_XDEVICEFAMILY" VALUE="zynq"/>
         <PARAMETER NAME="AINIT_Value" VALUE="0"/>
         <PARAMETER NAME="A_Type" VALUE="Signed"/>
-        <PARAMETER NAME="A_Width" VALUE="16"/>
+        <PARAMETER NAME="A_Width" VALUE="48"/>
         <PARAMETER NAME="Add_Mode" VALUE="Subtract"/>
         <PARAMETER NAME="B_Constant" VALUE="false"/>
         <PARAMETER NAME="B_Type" VALUE="Signed"/>
-        <PARAMETER NAME="B_Value" VALUE="0000000000000000"/>
-        <PARAMETER NAME="B_Width" VALUE="16"/>
+        <PARAMETER NAME="B_Value" VALUE="000000000000000000000000000000000000000000000000"/>
+        <PARAMETER NAME="B_Width" VALUE="48"/>
         <PARAMETER NAME="Borrow_Sense" VALUE="Active_Low"/>
         <PARAMETER NAME="Bypass" VALUE="false"/>
         <PARAMETER NAME="Bypass_CE_Priority" VALUE="CE_Overrides_Bypass"/>
@@ -109,7 +114,7 @@
         <PARAMETER NAME="Implementation" VALUE="Fabric"/>
         <PARAMETER NAME="Latency" VALUE="1"/>
         <PARAMETER NAME="Latency_Configuration" VALUE="Manual"/>
-        <PARAMETER NAME="Out_Width" VALUE="17"/>
+        <PARAMETER NAME="Out_Width" VALUE="48"/>
         <PARAMETER NAME="SCLR" VALUE="false"/>
         <PARAMETER NAME="SINIT" VALUE="false"/>
         <PARAMETER NAME="SINIT_Value" VALUE="0"/>
@@ -119,12 +124,12 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="I" LEFT="15" NAME="A" RIGHT="0" SIGIS="data" SIGNAME="fir_compiler_0_I_m_axis_data_tdata">
+        <PORT DIR="I" LEFT="47" NAME="A" RIGHT="0" SIGIS="data" SIGNAME="fir_compiler_0_I_m_axis_data_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="fir_compiler_0_I" PORT="m_axis_data_tdata"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="15" NAME="B" RIGHT="0" SIGIS="data" SIGNAME="fir_compiler_1_Q_m_axis_data_tdata">
+        <PORT DIR="I" LEFT="47" NAME="B" RIGHT="0" SIGIS="data" SIGNAME="fir_compiler_1_Q_m_axis_data_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="fir_compiler_1_Q" PORT="m_axis_data_tdata"/>
           </CONNECTIONS>
@@ -134,7 +139,7 @@
             <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="16" NAME="S" RIGHT="0" SIGIS="data" SIGNAME="c_addsub_0_S">
+        <PORT DIR="O" LEFT="47" NAME="S" RIGHT="0" SIGIS="data" SIGNAME="c_addsub_0_S">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="Subtract"/>
           </CONNECTIONS>
@@ -150,13 +155,13 @@
         <PARAMETER NAME="C_ADD_MODE" VALUE="0"/>
         <PARAMETER NAME="C_AINIT_VAL" VALUE="0"/>
         <PARAMETER NAME="C_A_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_A_WIDTH" VALUE="16"/>
+        <PARAMETER NAME="C_A_WIDTH" VALUE="48"/>
         <PARAMETER NAME="C_BORROW_LOW" VALUE="1"/>
         <PARAMETER NAME="C_BYPASS_LOW" VALUE="0"/>
         <PARAMETER NAME="C_B_CONSTANT" VALUE="0"/>
         <PARAMETER NAME="C_B_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_B_VALUE" VALUE="0000000000000000"/>
-        <PARAMETER NAME="C_B_WIDTH" VALUE="16"/>
+        <PARAMETER NAME="C_B_VALUE" VALUE="000000000000000000000000000000000000000000000000"/>
+        <PARAMETER NAME="C_B_WIDTH" VALUE="48"/>
         <PARAMETER NAME="C_CE_OVERRIDES_BYPASS" VALUE="1"/>
         <PARAMETER NAME="C_CE_OVERRIDES_SCLR" VALUE="0"/>
         <PARAMETER NAME="C_HAS_BYPASS" VALUE="0"/>
@@ -168,19 +173,19 @@
         <PARAMETER NAME="C_HAS_SSET" VALUE="0"/>
         <PARAMETER NAME="C_IMPLEMENTATION" VALUE="0"/>
         <PARAMETER NAME="C_LATENCY" VALUE="1"/>
-        <PARAMETER NAME="C_OUT_WIDTH" VALUE="17"/>
+        <PARAMETER NAME="C_OUT_WIDTH" VALUE="48"/>
         <PARAMETER NAME="C_SCLR_OVERRIDES_SSET" VALUE="1"/>
         <PARAMETER NAME="C_SINIT_VAL" VALUE="0"/>
         <PARAMETER NAME="C_VERBOSITY" VALUE="0"/>
         <PARAMETER NAME="C_XDEVICEFAMILY" VALUE="zynq"/>
         <PARAMETER NAME="AINIT_Value" VALUE="0"/>
         <PARAMETER NAME="A_Type" VALUE="Signed"/>
-        <PARAMETER NAME="A_Width" VALUE="16"/>
+        <PARAMETER NAME="A_Width" VALUE="48"/>
         <PARAMETER NAME="Add_Mode" VALUE="Add"/>
         <PARAMETER NAME="B_Constant" VALUE="false"/>
         <PARAMETER NAME="B_Type" VALUE="Signed"/>
-        <PARAMETER NAME="B_Value" VALUE="0000000000000000"/>
-        <PARAMETER NAME="B_Width" VALUE="16"/>
+        <PARAMETER NAME="B_Value" VALUE="000000000000000000000000000000000000000000000000"/>
+        <PARAMETER NAME="B_Width" VALUE="48"/>
         <PARAMETER NAME="Borrow_Sense" VALUE="Active_Low"/>
         <PARAMETER NAME="Bypass" VALUE="false"/>
         <PARAMETER NAME="Bypass_CE_Priority" VALUE="CE_Overrides_Bypass"/>
@@ -192,7 +197,7 @@
         <PARAMETER NAME="Implementation" VALUE="Fabric"/>
         <PARAMETER NAME="Latency" VALUE="1"/>
         <PARAMETER NAME="Latency_Configuration" VALUE="Manual"/>
-        <PARAMETER NAME="Out_Width" VALUE="17"/>
+        <PARAMETER NAME="Out_Width" VALUE="48"/>
         <PARAMETER NAME="SCLR" VALUE="false"/>
         <PARAMETER NAME="SINIT" VALUE="false"/>
         <PARAMETER NAME="SINIT_Value" VALUE="0"/>
@@ -202,12 +207,12 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="I" LEFT="15" NAME="A" RIGHT="0" SIGIS="data" SIGNAME="fir_compiler_2_Q_m_axis_data_tdata">
+        <PORT DIR="I" LEFT="47" NAME="A" RIGHT="0" SIGIS="data" SIGNAME="fir_compiler_2_Q_m_axis_data_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="fir_compiler_2_Q" PORT="m_axis_data_tdata"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="15" NAME="B" RIGHT="0" SIGIS="data" SIGNAME="fir_compiler_3_I_m_axis_data_tdata">
+        <PORT DIR="I" LEFT="47" NAME="B" RIGHT="0" SIGIS="data" SIGNAME="fir_compiler_3_I_m_axis_data_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="fir_compiler_3_I" PORT="m_axis_data_tdata"/>
           </CONNECTIONS>
@@ -217,7 +222,7 @@
             <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="16" NAME="S" RIGHT="0" SIGIS="data" SIGNAME="c_addsub_1_S">
+        <PORT DIR="O" LEFT="47" NAME="S" RIGHT="0" SIGIS="data" SIGNAME="c_addsub_1_S">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="Add"/>
           </CONNECTIONS>
@@ -242,7 +247,7 @@
         <PARAMETER NAME="C_COEF_PATH_WIDTHS" VALUE="16"/>
         <PARAMETER NAME="C_COEF_RELOAD" VALUE="0"/>
         <PARAMETER NAME="C_COEF_WIDTH" VALUE="16"/>
-        <PARAMETER NAME="C_COL_CONFIG" VALUE="8"/>
+        <PARAMETER NAME="C_COL_CONFIG" VALUE="16"/>
         <PARAMETER NAME="C_COL_MODE" VALUE="1"/>
         <PARAMETER NAME="C_COL_PIPE_LEN" VALUE="4"/>
         <PARAMETER NAME="C_COMPONENT_NAME" VALUE="Signal_Proc_Pipeline_fir_compiler_0_0"/>
@@ -252,8 +257,8 @@
         <PARAMETER NAME="C_DATAPATH_MEMTYPE" VALUE="0"/>
         <PARAMETER NAME="C_DATA_HAS_TLAST" VALUE="0"/>
         <PARAMETER NAME="C_DATA_IP_PATH_WIDTHS" VALUE="16"/>
-        <PARAMETER NAME="C_DATA_MEMTYPE" VALUE="1"/>
-        <PARAMETER NAME="C_DATA_MEM_PACKING" VALUE="1"/>
+        <PARAMETER NAME="C_DATA_MEMTYPE" VALUE="0"/>
+        <PARAMETER NAME="C_DATA_MEM_PACKING" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_PSAMP_SRC" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_SIGN" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_SRC" VALUE="0"/>
@@ -268,31 +273,31 @@
         <PARAMETER NAME="C_HAS_ACLKEN" VALUE="0"/>
         <PARAMETER NAME="C_HAS_ARESETn" VALUE="0"/>
         <PARAMETER NAME="C_HAS_CONFIG_CHANNEL" VALUE="0"/>
-        <PARAMETER NAME="C_INPUT_RATE" VALUE="128"/>
+        <PARAMETER NAME="C_INPUT_RATE" VALUE="64"/>
         <PARAMETER NAME="C_INTERP_RATE" VALUE="1"/>
         <PARAMETER NAME="C_IPBUFF_MEMTYPE" VALUE="0"/>
-        <PARAMETER NAME="C_LATENCY" VALUE="143"/>
-        <PARAMETER NAME="C_MEM_ARRANGEMENT" VALUE="2"/>
+        <PARAMETER NAME="C_LATENCY" VALUE="86"/>
+        <PARAMETER NAME="C_MEM_ARRANGEMENT" VALUE="0"/>
         <PARAMETER NAME="C_M_DATA_HAS_TREADY" VALUE="0"/>
         <PARAMETER NAME="C_M_DATA_HAS_TUSER" VALUE="0"/>
-        <PARAMETER NAME="C_M_DATA_TDATA_WIDTH" VALUE="16"/>
+        <PARAMETER NAME="C_M_DATA_TDATA_WIDTH" VALUE="48"/>
         <PARAMETER NAME="C_M_DATA_TUSER_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_NUM_CHANNELS" VALUE="1"/>
         <PARAMETER NAME="C_NUM_FILTS" VALUE="1"/>
-        <PARAMETER NAME="C_NUM_MADDS" VALUE="8"/>
+        <PARAMETER NAME="C_NUM_MADDS" VALUE="16"/>
         <PARAMETER NAME="C_NUM_RELOAD_SLOTS" VALUE="1"/>
         <PARAMETER NAME="C_NUM_TAPS" VALUE="1024"/>
         <PARAMETER NAME="C_OPBUFF_MEMTYPE" VALUE="0"/>
         <PARAMETER NAME="C_OPTIMIZATION" VALUE="0"/>
         <PARAMETER NAME="C_OPT_MADDS" VALUE="none"/>
         <PARAMETER NAME="C_OP_PATH_PSAMP_SRC" VALUE="0"/>
-        <PARAMETER NAME="C_OUTPUT_PATH_WIDTHS" VALUE="16"/>
-        <PARAMETER NAME="C_OUTPUT_RATE" VALUE="128"/>
-        <PARAMETER NAME="C_OUTPUT_WIDTH" VALUE="16"/>
-        <PARAMETER NAME="C_OVERSAMPLING_RATE" VALUE="128"/>
+        <PARAMETER NAME="C_OUTPUT_PATH_WIDTHS" VALUE="41"/>
+        <PARAMETER NAME="C_OUTPUT_RATE" VALUE="64"/>
+        <PARAMETER NAME="C_OUTPUT_WIDTH" VALUE="41"/>
+        <PARAMETER NAME="C_OVERSAMPLING_RATE" VALUE="64"/>
         <PARAMETER NAME="C_PX_PATH_SRC" VALUE="0"/>
         <PARAMETER NAME="C_RELOAD_TDATA_WIDTH" VALUE="1"/>
-        <PARAMETER NAME="C_ROUND_MODE" VALUE="1"/>
+        <PARAMETER NAME="C_ROUND_MODE" VALUE="0"/>
         <PARAMETER NAME="C_SYMMETRY" VALUE="0"/>
         <PARAMETER NAME="C_S_DATA_HAS_FIFO" VALUE="1"/>
         <PARAMETER NAME="C_S_DATA_HAS_TUSER" VALUE="0"/>
@@ -315,7 +320,7 @@
         <PARAMETER NAME="Coefficient_Sign" VALUE="Signed"/>
         <PARAMETER NAME="Coefficient_Structure" VALUE="Inferred"/>
         <PARAMETER NAME="Coefficient_Width" VALUE="16"/>
-        <PARAMETER NAME="ColumnConfig" VALUE="8"/>
+        <PARAMETER NAME="ColumnConfig" VALUE="16"/>
         <PARAMETER NAME="Component_Name" VALUE="Signal_Proc_Pipeline_fir_compiler_0_0"/>
         <PARAMETER NAME="Control_Broadcast_Fanout" VALUE="false"/>
         <PARAMETER NAME="Control_Column_Fanout" VALUE="false"/>
@@ -359,8 +364,8 @@
         <PARAMETER NAME="Optimization_Selection" VALUE="None"/>
         <PARAMETER NAME="Other" VALUE="false"/>
         <PARAMETER NAME="Output_Buffer_Type" VALUE="Automatic"/>
-        <PARAMETER NAME="Output_Rounding_Mode" VALUE="Truncate_LSBs"/>
-        <PARAMETER NAME="Output_Width" VALUE="16"/>
+        <PARAMETER NAME="Output_Rounding_Mode" VALUE="Full_Precision"/>
+        <PARAMETER NAME="Output_Width" VALUE="41"/>
         <PARAMETER NAME="Passband_Max" VALUE="0.5"/>
         <PARAMETER NAME="Passband_Min" VALUE="0.0"/>
         <PARAMETER NAME="Pattern_List" VALUE="P4-0,P4-1,P4-2,P4-3,P4-4"/>
@@ -375,7 +380,7 @@
         <PARAMETER NAME="S_CONFIG_Sync_Mode" VALUE="On_Vector"/>
         <PARAMETER NAME="S_DATA_Has_FIFO" VALUE="true"/>
         <PARAMETER NAME="S_DATA_Has_TUSER" VALUE="Not_Required"/>
-        <PARAMETER NAME="SamplePeriod" VALUE="128"/>
+        <PARAMETER NAME="SamplePeriod" VALUE="64"/>
         <PARAMETER NAME="Sample_Frequency" VALUE="0.001"/>
         <PARAMETER NAME="Select_Pattern" VALUE="All"/>
         <PARAMETER NAME="Stopband_Max" VALUE="1.0"/>
@@ -389,12 +394,16 @@
             <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="15" NAME="m_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_0_I_m_axis_data_tdata">
+        <PORT DIR="O" LEFT="47" NAME="m_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_0_I_m_axis_data_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="c_addsub_0" PORT="A"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="m_axis_data_tvalid" SIGIS="undef"/>
+        <PORT DIR="O" NAME="m_axis_data_tvalid" SIGIS="undef" SIGNAME="fir_compiler_0_I_m_axis_data_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_vector_logic_2" PORT="Op1"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" LEFT="15" NAME="s_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_s_axis_data_tdata_I">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="s_axis_data_tdata_I"/>
@@ -440,9 +449,9 @@
           <PARAMETER NAME="HAS_TREADY" VALUE="0"/>
           <PARAMETER NAME="HAS_TSTRB" VALUE="0"/>
           <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
-          <PARAMETER NAME="LAYERED_METADATA" VALUE="xilinx.com:interface:datatypes:1.0 {TDATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chan} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency chan_stride format long minimum {} maximum {}} value 16} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value path} size {attribs {resolve_type generated dependency path_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency path_stride format long minimum {} maximum {}} value 16} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency out_width format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency out_fractwidth format long minimum {} maximum {}} value 0} signed {attribs {resolve_type generated dependency out_signed format bool minimum {} maximum {}} value true}}}}}}}}} TDATA_WIDTH 16 TUSER {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_data_valid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data_valid} enabled {attribs {resolve_type generated dependency data_valid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency data_valid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0}}} field_chanid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chanid} enabled {attribs {resolve_type generated dependency chanid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency chanid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency chanid_bitoffset format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} field_user {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value user} enabled {attribs {resolve_type generated dependency user_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency user_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency user_bitoffset format long minimum {} maximum {}} value 0}}}}}} TUSER_WIDTH 0}"/>
+          <PARAMETER NAME="LAYERED_METADATA" VALUE="xilinx.com:interface:datatypes:1.0 {TDATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chan} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency chan_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value path} size {attribs {resolve_type generated dependency path_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency path_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency out_width format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency out_fractwidth format long minimum {} maximum {}} value 0} signed {attribs {resolve_type generated dependency out_signed format bool minimum {} maximum {}} value true}}}}}}}}} TDATA_WIDTH 48 TUSER {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_data_valid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data_valid} enabled {attribs {resolve_type generated dependency data_valid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency data_valid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0}}} field_chanid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chanid} enabled {attribs {resolve_type generated dependency chanid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency chanid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency chanid_bitoffset format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} field_user {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value user} enabled {attribs {resolve_type generated dependency user_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency user_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency user_bitoffset format long minimum {} maximum {}} value 0}}}}}} TUSER_WIDTH 0}"/>
           <PARAMETER NAME="PHASE" VALUE="0.0"/>
-          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="2"/>
+          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="6"/>
           <PARAMETER NAME="TDEST_WIDTH" VALUE="0"/>
           <PARAMETER NAME="TID_WIDTH" VALUE="0"/>
           <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
@@ -470,7 +479,7 @@
         <PARAMETER NAME="C_COEF_PATH_WIDTHS" VALUE="16"/>
         <PARAMETER NAME="C_COEF_RELOAD" VALUE="0"/>
         <PARAMETER NAME="C_COEF_WIDTH" VALUE="16"/>
-        <PARAMETER NAME="C_COL_CONFIG" VALUE="8"/>
+        <PARAMETER NAME="C_COL_CONFIG" VALUE="16"/>
         <PARAMETER NAME="C_COL_MODE" VALUE="1"/>
         <PARAMETER NAME="C_COL_PIPE_LEN" VALUE="4"/>
         <PARAMETER NAME="C_COMPONENT_NAME" VALUE="Signal_Proc_Pipeline_fir_compiler_1_1"/>
@@ -480,8 +489,8 @@
         <PARAMETER NAME="C_DATAPATH_MEMTYPE" VALUE="0"/>
         <PARAMETER NAME="C_DATA_HAS_TLAST" VALUE="0"/>
         <PARAMETER NAME="C_DATA_IP_PATH_WIDTHS" VALUE="16"/>
-        <PARAMETER NAME="C_DATA_MEMTYPE" VALUE="1"/>
-        <PARAMETER NAME="C_DATA_MEM_PACKING" VALUE="1"/>
+        <PARAMETER NAME="C_DATA_MEMTYPE" VALUE="0"/>
+        <PARAMETER NAME="C_DATA_MEM_PACKING" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_PSAMP_SRC" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_SIGN" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_SRC" VALUE="0"/>
@@ -496,31 +505,31 @@
         <PARAMETER NAME="C_HAS_ACLKEN" VALUE="0"/>
         <PARAMETER NAME="C_HAS_ARESETn" VALUE="0"/>
         <PARAMETER NAME="C_HAS_CONFIG_CHANNEL" VALUE="0"/>
-        <PARAMETER NAME="C_INPUT_RATE" VALUE="128"/>
+        <PARAMETER NAME="C_INPUT_RATE" VALUE="64"/>
         <PARAMETER NAME="C_INTERP_RATE" VALUE="1"/>
         <PARAMETER NAME="C_IPBUFF_MEMTYPE" VALUE="0"/>
-        <PARAMETER NAME="C_LATENCY" VALUE="143"/>
-        <PARAMETER NAME="C_MEM_ARRANGEMENT" VALUE="2"/>
+        <PARAMETER NAME="C_LATENCY" VALUE="86"/>
+        <PARAMETER NAME="C_MEM_ARRANGEMENT" VALUE="0"/>
         <PARAMETER NAME="C_M_DATA_HAS_TREADY" VALUE="0"/>
         <PARAMETER NAME="C_M_DATA_HAS_TUSER" VALUE="0"/>
-        <PARAMETER NAME="C_M_DATA_TDATA_WIDTH" VALUE="16"/>
+        <PARAMETER NAME="C_M_DATA_TDATA_WIDTH" VALUE="48"/>
         <PARAMETER NAME="C_M_DATA_TUSER_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_NUM_CHANNELS" VALUE="1"/>
         <PARAMETER NAME="C_NUM_FILTS" VALUE="1"/>
-        <PARAMETER NAME="C_NUM_MADDS" VALUE="8"/>
+        <PARAMETER NAME="C_NUM_MADDS" VALUE="16"/>
         <PARAMETER NAME="C_NUM_RELOAD_SLOTS" VALUE="1"/>
         <PARAMETER NAME="C_NUM_TAPS" VALUE="1024"/>
         <PARAMETER NAME="C_OPBUFF_MEMTYPE" VALUE="0"/>
         <PARAMETER NAME="C_OPTIMIZATION" VALUE="0"/>
         <PARAMETER NAME="C_OPT_MADDS" VALUE="none"/>
         <PARAMETER NAME="C_OP_PATH_PSAMP_SRC" VALUE="0"/>
-        <PARAMETER NAME="C_OUTPUT_PATH_WIDTHS" VALUE="16"/>
-        <PARAMETER NAME="C_OUTPUT_RATE" VALUE="128"/>
-        <PARAMETER NAME="C_OUTPUT_WIDTH" VALUE="16"/>
-        <PARAMETER NAME="C_OVERSAMPLING_RATE" VALUE="128"/>
+        <PARAMETER NAME="C_OUTPUT_PATH_WIDTHS" VALUE="41"/>
+        <PARAMETER NAME="C_OUTPUT_RATE" VALUE="64"/>
+        <PARAMETER NAME="C_OUTPUT_WIDTH" VALUE="41"/>
+        <PARAMETER NAME="C_OVERSAMPLING_RATE" VALUE="64"/>
         <PARAMETER NAME="C_PX_PATH_SRC" VALUE="0"/>
         <PARAMETER NAME="C_RELOAD_TDATA_WIDTH" VALUE="1"/>
-        <PARAMETER NAME="C_ROUND_MODE" VALUE="1"/>
+        <PARAMETER NAME="C_ROUND_MODE" VALUE="0"/>
         <PARAMETER NAME="C_SYMMETRY" VALUE="0"/>
         <PARAMETER NAME="C_S_DATA_HAS_FIFO" VALUE="1"/>
         <PARAMETER NAME="C_S_DATA_HAS_TUSER" VALUE="0"/>
@@ -543,7 +552,7 @@
         <PARAMETER NAME="Coefficient_Sign" VALUE="Signed"/>
         <PARAMETER NAME="Coefficient_Structure" VALUE="Inferred"/>
         <PARAMETER NAME="Coefficient_Width" VALUE="16"/>
-        <PARAMETER NAME="ColumnConfig" VALUE="8"/>
+        <PARAMETER NAME="ColumnConfig" VALUE="16"/>
         <PARAMETER NAME="Component_Name" VALUE="Signal_Proc_Pipeline_fir_compiler_1_1"/>
         <PARAMETER NAME="Control_Broadcast_Fanout" VALUE="false"/>
         <PARAMETER NAME="Control_Column_Fanout" VALUE="false"/>
@@ -587,8 +596,8 @@
         <PARAMETER NAME="Optimization_Selection" VALUE="None"/>
         <PARAMETER NAME="Other" VALUE="false"/>
         <PARAMETER NAME="Output_Buffer_Type" VALUE="Automatic"/>
-        <PARAMETER NAME="Output_Rounding_Mode" VALUE="Truncate_LSBs"/>
-        <PARAMETER NAME="Output_Width" VALUE="16"/>
+        <PARAMETER NAME="Output_Rounding_Mode" VALUE="Full_Precision"/>
+        <PARAMETER NAME="Output_Width" VALUE="41"/>
         <PARAMETER NAME="Passband_Max" VALUE="0.5"/>
         <PARAMETER NAME="Passband_Min" VALUE="0.0"/>
         <PARAMETER NAME="Pattern_List" VALUE="P4-0,P4-1,P4-2,P4-3,P4-4"/>
@@ -603,7 +612,7 @@
         <PARAMETER NAME="S_CONFIG_Sync_Mode" VALUE="On_Vector"/>
         <PARAMETER NAME="S_DATA_Has_FIFO" VALUE="true"/>
         <PARAMETER NAME="S_DATA_Has_TUSER" VALUE="Not_Required"/>
-        <PARAMETER NAME="SamplePeriod" VALUE="128"/>
+        <PARAMETER NAME="SamplePeriod" VALUE="64"/>
         <PARAMETER NAME="Sample_Frequency" VALUE="0.001"/>
         <PARAMETER NAME="Select_Pattern" VALUE="All"/>
         <PARAMETER NAME="Stopband_Max" VALUE="1.0"/>
@@ -617,12 +626,16 @@
             <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="15" NAME="m_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_1_Q_m_axis_data_tdata">
+        <PORT DIR="O" LEFT="47" NAME="m_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_1_Q_m_axis_data_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="c_addsub_0" PORT="B"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="m_axis_data_tvalid" SIGIS="undef"/>
+        <PORT DIR="O" NAME="m_axis_data_tvalid" SIGIS="undef" SIGNAME="fir_compiler_1_Q_m_axis_data_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_vector_logic_2" PORT="Op2"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" LEFT="15" NAME="s_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_s_axis_data_tdata_I">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="s_axis_data_tdata_I"/>
@@ -668,9 +681,9 @@
           <PARAMETER NAME="HAS_TREADY" VALUE="0"/>
           <PARAMETER NAME="HAS_TSTRB" VALUE="0"/>
           <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
-          <PARAMETER NAME="LAYERED_METADATA" VALUE="xilinx.com:interface:datatypes:1.0 {TDATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chan} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency chan_stride format long minimum {} maximum {}} value 16} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value path} size {attribs {resolve_type generated dependency path_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency path_stride format long minimum {} maximum {}} value 16} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency out_width format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency out_fractwidth format long minimum {} maximum {}} value 0} signed {attribs {resolve_type generated dependency out_signed format bool minimum {} maximum {}} value true}}}}}}}}} TDATA_WIDTH 16 TUSER {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_data_valid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data_valid} enabled {attribs {resolve_type generated dependency data_valid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency data_valid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0}}} field_chanid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chanid} enabled {attribs {resolve_type generated dependency chanid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency chanid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency chanid_bitoffset format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} field_user {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value user} enabled {attribs {resolve_type generated dependency user_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency user_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency user_bitoffset format long minimum {} maximum {}} value 0}}}}}} TUSER_WIDTH 0}"/>
+          <PARAMETER NAME="LAYERED_METADATA" VALUE="xilinx.com:interface:datatypes:1.0 {TDATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chan} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency chan_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value path} size {attribs {resolve_type generated dependency path_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency path_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency out_width format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency out_fractwidth format long minimum {} maximum {}} value 0} signed {attribs {resolve_type generated dependency out_signed format bool minimum {} maximum {}} value true}}}}}}}}} TDATA_WIDTH 48 TUSER {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_data_valid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data_valid} enabled {attribs {resolve_type generated dependency data_valid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency data_valid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0}}} field_chanid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chanid} enabled {attribs {resolve_type generated dependency chanid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency chanid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency chanid_bitoffset format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} field_user {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value user} enabled {attribs {resolve_type generated dependency user_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency user_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency user_bitoffset format long minimum {} maximum {}} value 0}}}}}} TUSER_WIDTH 0}"/>
           <PARAMETER NAME="PHASE" VALUE="0.0"/>
-          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="2"/>
+          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="6"/>
           <PARAMETER NAME="TDEST_WIDTH" VALUE="0"/>
           <PARAMETER NAME="TID_WIDTH" VALUE="0"/>
           <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
@@ -698,7 +711,7 @@
         <PARAMETER NAME="C_COEF_PATH_WIDTHS" VALUE="16"/>
         <PARAMETER NAME="C_COEF_RELOAD" VALUE="0"/>
         <PARAMETER NAME="C_COEF_WIDTH" VALUE="16"/>
-        <PARAMETER NAME="C_COL_CONFIG" VALUE="8"/>
+        <PARAMETER NAME="C_COL_CONFIG" VALUE="16"/>
         <PARAMETER NAME="C_COL_MODE" VALUE="1"/>
         <PARAMETER NAME="C_COL_PIPE_LEN" VALUE="4"/>
         <PARAMETER NAME="C_COMPONENT_NAME" VALUE="Signal_Proc_Pipeline_fir_compiler_2_0"/>
@@ -708,8 +721,8 @@
         <PARAMETER NAME="C_DATAPATH_MEMTYPE" VALUE="0"/>
         <PARAMETER NAME="C_DATA_HAS_TLAST" VALUE="0"/>
         <PARAMETER NAME="C_DATA_IP_PATH_WIDTHS" VALUE="16"/>
-        <PARAMETER NAME="C_DATA_MEMTYPE" VALUE="1"/>
-        <PARAMETER NAME="C_DATA_MEM_PACKING" VALUE="1"/>
+        <PARAMETER NAME="C_DATA_MEMTYPE" VALUE="0"/>
+        <PARAMETER NAME="C_DATA_MEM_PACKING" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_PSAMP_SRC" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_SIGN" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_SRC" VALUE="0"/>
@@ -724,31 +737,31 @@
         <PARAMETER NAME="C_HAS_ACLKEN" VALUE="0"/>
         <PARAMETER NAME="C_HAS_ARESETn" VALUE="0"/>
         <PARAMETER NAME="C_HAS_CONFIG_CHANNEL" VALUE="0"/>
-        <PARAMETER NAME="C_INPUT_RATE" VALUE="128"/>
+        <PARAMETER NAME="C_INPUT_RATE" VALUE="64"/>
         <PARAMETER NAME="C_INTERP_RATE" VALUE="1"/>
         <PARAMETER NAME="C_IPBUFF_MEMTYPE" VALUE="0"/>
-        <PARAMETER NAME="C_LATENCY" VALUE="143"/>
-        <PARAMETER NAME="C_MEM_ARRANGEMENT" VALUE="2"/>
+        <PARAMETER NAME="C_LATENCY" VALUE="86"/>
+        <PARAMETER NAME="C_MEM_ARRANGEMENT" VALUE="0"/>
         <PARAMETER NAME="C_M_DATA_HAS_TREADY" VALUE="0"/>
         <PARAMETER NAME="C_M_DATA_HAS_TUSER" VALUE="0"/>
-        <PARAMETER NAME="C_M_DATA_TDATA_WIDTH" VALUE="16"/>
+        <PARAMETER NAME="C_M_DATA_TDATA_WIDTH" VALUE="48"/>
         <PARAMETER NAME="C_M_DATA_TUSER_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_NUM_CHANNELS" VALUE="1"/>
         <PARAMETER NAME="C_NUM_FILTS" VALUE="1"/>
-        <PARAMETER NAME="C_NUM_MADDS" VALUE="8"/>
+        <PARAMETER NAME="C_NUM_MADDS" VALUE="16"/>
         <PARAMETER NAME="C_NUM_RELOAD_SLOTS" VALUE="1"/>
         <PARAMETER NAME="C_NUM_TAPS" VALUE="1024"/>
         <PARAMETER NAME="C_OPBUFF_MEMTYPE" VALUE="0"/>
         <PARAMETER NAME="C_OPTIMIZATION" VALUE="0"/>
         <PARAMETER NAME="C_OPT_MADDS" VALUE="none"/>
         <PARAMETER NAME="C_OP_PATH_PSAMP_SRC" VALUE="0"/>
-        <PARAMETER NAME="C_OUTPUT_PATH_WIDTHS" VALUE="16"/>
-        <PARAMETER NAME="C_OUTPUT_RATE" VALUE="128"/>
-        <PARAMETER NAME="C_OUTPUT_WIDTH" VALUE="16"/>
-        <PARAMETER NAME="C_OVERSAMPLING_RATE" VALUE="128"/>
+        <PARAMETER NAME="C_OUTPUT_PATH_WIDTHS" VALUE="41"/>
+        <PARAMETER NAME="C_OUTPUT_RATE" VALUE="64"/>
+        <PARAMETER NAME="C_OUTPUT_WIDTH" VALUE="41"/>
+        <PARAMETER NAME="C_OVERSAMPLING_RATE" VALUE="64"/>
         <PARAMETER NAME="C_PX_PATH_SRC" VALUE="0"/>
         <PARAMETER NAME="C_RELOAD_TDATA_WIDTH" VALUE="1"/>
-        <PARAMETER NAME="C_ROUND_MODE" VALUE="1"/>
+        <PARAMETER NAME="C_ROUND_MODE" VALUE="0"/>
         <PARAMETER NAME="C_SYMMETRY" VALUE="0"/>
         <PARAMETER NAME="C_S_DATA_HAS_FIFO" VALUE="1"/>
         <PARAMETER NAME="C_S_DATA_HAS_TUSER" VALUE="0"/>
@@ -771,7 +784,7 @@
         <PARAMETER NAME="Coefficient_Sign" VALUE="Signed"/>
         <PARAMETER NAME="Coefficient_Structure" VALUE="Inferred"/>
         <PARAMETER NAME="Coefficient_Width" VALUE="16"/>
-        <PARAMETER NAME="ColumnConfig" VALUE="8"/>
+        <PARAMETER NAME="ColumnConfig" VALUE="16"/>
         <PARAMETER NAME="Component_Name" VALUE="Signal_Proc_Pipeline_fir_compiler_2_0"/>
         <PARAMETER NAME="Control_Broadcast_Fanout" VALUE="false"/>
         <PARAMETER NAME="Control_Column_Fanout" VALUE="false"/>
@@ -815,8 +828,8 @@
         <PARAMETER NAME="Optimization_Selection" VALUE="None"/>
         <PARAMETER NAME="Other" VALUE="false"/>
         <PARAMETER NAME="Output_Buffer_Type" VALUE="Automatic"/>
-        <PARAMETER NAME="Output_Rounding_Mode" VALUE="Truncate_LSBs"/>
-        <PARAMETER NAME="Output_Width" VALUE="16"/>
+        <PARAMETER NAME="Output_Rounding_Mode" VALUE="Full_Precision"/>
+        <PARAMETER NAME="Output_Width" VALUE="41"/>
         <PARAMETER NAME="Passband_Max" VALUE="0.5"/>
         <PARAMETER NAME="Passband_Min" VALUE="0.0"/>
         <PARAMETER NAME="Pattern_List" VALUE="P4-0,P4-1,P4-2,P4-3,P4-4"/>
@@ -831,7 +844,7 @@
         <PARAMETER NAME="S_CONFIG_Sync_Mode" VALUE="On_Vector"/>
         <PARAMETER NAME="S_DATA_Has_FIFO" VALUE="true"/>
         <PARAMETER NAME="S_DATA_Has_TUSER" VALUE="Not_Required"/>
-        <PARAMETER NAME="SamplePeriod" VALUE="128"/>
+        <PARAMETER NAME="SamplePeriod" VALUE="64"/>
         <PARAMETER NAME="Sample_Frequency" VALUE="0.001"/>
         <PARAMETER NAME="Select_Pattern" VALUE="All"/>
         <PARAMETER NAME="Stopband_Max" VALUE="1.0"/>
@@ -845,12 +858,16 @@
             <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="15" NAME="m_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_2_Q_m_axis_data_tdata">
+        <PORT DIR="O" LEFT="47" NAME="m_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_2_Q_m_axis_data_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="c_addsub_1" PORT="A"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="m_axis_data_tvalid" SIGIS="undef"/>
+        <PORT DIR="O" NAME="m_axis_data_tvalid" SIGIS="undef" SIGNAME="fir_compiler_2_Q_m_axis_data_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_vector_logic_3" PORT="Op1"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" LEFT="15" NAME="s_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_s_axis_data_tdata_Q">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="s_axis_data_tdata_Q"/>
@@ -896,9 +913,9 @@
           <PARAMETER NAME="HAS_TREADY" VALUE="0"/>
           <PARAMETER NAME="HAS_TSTRB" VALUE="0"/>
           <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
-          <PARAMETER NAME="LAYERED_METADATA" VALUE="xilinx.com:interface:datatypes:1.0 {TDATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chan} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency chan_stride format long minimum {} maximum {}} value 16} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value path} size {attribs {resolve_type generated dependency path_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency path_stride format long minimum {} maximum {}} value 16} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency out_width format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency out_fractwidth format long minimum {} maximum {}} value 0} signed {attribs {resolve_type generated dependency out_signed format bool minimum {} maximum {}} value true}}}}}}}}} TDATA_WIDTH 16 TUSER {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_data_valid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data_valid} enabled {attribs {resolve_type generated dependency data_valid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency data_valid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0}}} field_chanid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chanid} enabled {attribs {resolve_type generated dependency chanid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency chanid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency chanid_bitoffset format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} field_user {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value user} enabled {attribs {resolve_type generated dependency user_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency user_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency user_bitoffset format long minimum {} maximum {}} value 0}}}}}} TUSER_WIDTH 0}"/>
+          <PARAMETER NAME="LAYERED_METADATA" VALUE="xilinx.com:interface:datatypes:1.0 {TDATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chan} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency chan_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value path} size {attribs {resolve_type generated dependency path_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency path_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency out_width format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency out_fractwidth format long minimum {} maximum {}} value 0} signed {attribs {resolve_type generated dependency out_signed format bool minimum {} maximum {}} value true}}}}}}}}} TDATA_WIDTH 48 TUSER {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_data_valid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data_valid} enabled {attribs {resolve_type generated dependency data_valid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency data_valid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0}}} field_chanid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chanid} enabled {attribs {resolve_type generated dependency chanid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency chanid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency chanid_bitoffset format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} field_user {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value user} enabled {attribs {resolve_type generated dependency user_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency user_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency user_bitoffset format long minimum {} maximum {}} value 0}}}}}} TUSER_WIDTH 0}"/>
           <PARAMETER NAME="PHASE" VALUE="0.0"/>
-          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="2"/>
+          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="6"/>
           <PARAMETER NAME="TDEST_WIDTH" VALUE="0"/>
           <PARAMETER NAME="TID_WIDTH" VALUE="0"/>
           <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
@@ -926,7 +943,7 @@
         <PARAMETER NAME="C_COEF_PATH_WIDTHS" VALUE="16"/>
         <PARAMETER NAME="C_COEF_RELOAD" VALUE="0"/>
         <PARAMETER NAME="C_COEF_WIDTH" VALUE="16"/>
-        <PARAMETER NAME="C_COL_CONFIG" VALUE="8"/>
+        <PARAMETER NAME="C_COL_CONFIG" VALUE="16"/>
         <PARAMETER NAME="C_COL_MODE" VALUE="1"/>
         <PARAMETER NAME="C_COL_PIPE_LEN" VALUE="4"/>
         <PARAMETER NAME="C_COMPONENT_NAME" VALUE="Signal_Proc_Pipeline_fir_compiler_3_0"/>
@@ -936,8 +953,8 @@
         <PARAMETER NAME="C_DATAPATH_MEMTYPE" VALUE="0"/>
         <PARAMETER NAME="C_DATA_HAS_TLAST" VALUE="0"/>
         <PARAMETER NAME="C_DATA_IP_PATH_WIDTHS" VALUE="16"/>
-        <PARAMETER NAME="C_DATA_MEMTYPE" VALUE="1"/>
-        <PARAMETER NAME="C_DATA_MEM_PACKING" VALUE="1"/>
+        <PARAMETER NAME="C_DATA_MEMTYPE" VALUE="0"/>
+        <PARAMETER NAME="C_DATA_MEM_PACKING" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_PSAMP_SRC" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_SIGN" VALUE="0"/>
         <PARAMETER NAME="C_DATA_PATH_SRC" VALUE="0"/>
@@ -952,31 +969,31 @@
         <PARAMETER NAME="C_HAS_ACLKEN" VALUE="0"/>
         <PARAMETER NAME="C_HAS_ARESETn" VALUE="0"/>
         <PARAMETER NAME="C_HAS_CONFIG_CHANNEL" VALUE="0"/>
-        <PARAMETER NAME="C_INPUT_RATE" VALUE="128"/>
+        <PARAMETER NAME="C_INPUT_RATE" VALUE="64"/>
         <PARAMETER NAME="C_INTERP_RATE" VALUE="1"/>
         <PARAMETER NAME="C_IPBUFF_MEMTYPE" VALUE="0"/>
-        <PARAMETER NAME="C_LATENCY" VALUE="143"/>
-        <PARAMETER NAME="C_MEM_ARRANGEMENT" VALUE="2"/>
+        <PARAMETER NAME="C_LATENCY" VALUE="86"/>
+        <PARAMETER NAME="C_MEM_ARRANGEMENT" VALUE="0"/>
         <PARAMETER NAME="C_M_DATA_HAS_TREADY" VALUE="0"/>
         <PARAMETER NAME="C_M_DATA_HAS_TUSER" VALUE="0"/>
-        <PARAMETER NAME="C_M_DATA_TDATA_WIDTH" VALUE="16"/>
+        <PARAMETER NAME="C_M_DATA_TDATA_WIDTH" VALUE="48"/>
         <PARAMETER NAME="C_M_DATA_TUSER_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_NUM_CHANNELS" VALUE="1"/>
         <PARAMETER NAME="C_NUM_FILTS" VALUE="1"/>
-        <PARAMETER NAME="C_NUM_MADDS" VALUE="8"/>
+        <PARAMETER NAME="C_NUM_MADDS" VALUE="16"/>
         <PARAMETER NAME="C_NUM_RELOAD_SLOTS" VALUE="1"/>
         <PARAMETER NAME="C_NUM_TAPS" VALUE="1024"/>
         <PARAMETER NAME="C_OPBUFF_MEMTYPE" VALUE="0"/>
         <PARAMETER NAME="C_OPTIMIZATION" VALUE="0"/>
         <PARAMETER NAME="C_OPT_MADDS" VALUE="none"/>
         <PARAMETER NAME="C_OP_PATH_PSAMP_SRC" VALUE="0"/>
-        <PARAMETER NAME="C_OUTPUT_PATH_WIDTHS" VALUE="16"/>
-        <PARAMETER NAME="C_OUTPUT_RATE" VALUE="128"/>
-        <PARAMETER NAME="C_OUTPUT_WIDTH" VALUE="16"/>
-        <PARAMETER NAME="C_OVERSAMPLING_RATE" VALUE="128"/>
+        <PARAMETER NAME="C_OUTPUT_PATH_WIDTHS" VALUE="41"/>
+        <PARAMETER NAME="C_OUTPUT_RATE" VALUE="64"/>
+        <PARAMETER NAME="C_OUTPUT_WIDTH" VALUE="41"/>
+        <PARAMETER NAME="C_OVERSAMPLING_RATE" VALUE="64"/>
         <PARAMETER NAME="C_PX_PATH_SRC" VALUE="0"/>
         <PARAMETER NAME="C_RELOAD_TDATA_WIDTH" VALUE="1"/>
-        <PARAMETER NAME="C_ROUND_MODE" VALUE="1"/>
+        <PARAMETER NAME="C_ROUND_MODE" VALUE="0"/>
         <PARAMETER NAME="C_SYMMETRY" VALUE="0"/>
         <PARAMETER NAME="C_S_DATA_HAS_FIFO" VALUE="1"/>
         <PARAMETER NAME="C_S_DATA_HAS_TUSER" VALUE="0"/>
@@ -999,7 +1016,7 @@
         <PARAMETER NAME="Coefficient_Sign" VALUE="Signed"/>
         <PARAMETER NAME="Coefficient_Structure" VALUE="Inferred"/>
         <PARAMETER NAME="Coefficient_Width" VALUE="16"/>
-        <PARAMETER NAME="ColumnConfig" VALUE="8"/>
+        <PARAMETER NAME="ColumnConfig" VALUE="16"/>
         <PARAMETER NAME="Component_Name" VALUE="Signal_Proc_Pipeline_fir_compiler_3_0"/>
         <PARAMETER NAME="Control_Broadcast_Fanout" VALUE="false"/>
         <PARAMETER NAME="Control_Column_Fanout" VALUE="false"/>
@@ -1043,8 +1060,8 @@
         <PARAMETER NAME="Optimization_Selection" VALUE="None"/>
         <PARAMETER NAME="Other" VALUE="false"/>
         <PARAMETER NAME="Output_Buffer_Type" VALUE="Automatic"/>
-        <PARAMETER NAME="Output_Rounding_Mode" VALUE="Truncate_LSBs"/>
-        <PARAMETER NAME="Output_Width" VALUE="16"/>
+        <PARAMETER NAME="Output_Rounding_Mode" VALUE="Full_Precision"/>
+        <PARAMETER NAME="Output_Width" VALUE="41"/>
         <PARAMETER NAME="Passband_Max" VALUE="0.5"/>
         <PARAMETER NAME="Passband_Min" VALUE="0.0"/>
         <PARAMETER NAME="Pattern_List" VALUE="P4-0,P4-1,P4-2,P4-3,P4-4"/>
@@ -1059,7 +1076,7 @@
         <PARAMETER NAME="S_CONFIG_Sync_Mode" VALUE="On_Vector"/>
         <PARAMETER NAME="S_DATA_Has_FIFO" VALUE="true"/>
         <PARAMETER NAME="S_DATA_Has_TUSER" VALUE="Not_Required"/>
-        <PARAMETER NAME="SamplePeriod" VALUE="128"/>
+        <PARAMETER NAME="SamplePeriod" VALUE="64"/>
         <PARAMETER NAME="Sample_Frequency" VALUE="0.001"/>
         <PARAMETER NAME="Select_Pattern" VALUE="All"/>
         <PARAMETER NAME="Stopband_Max" VALUE="1.0"/>
@@ -1073,12 +1090,16 @@
             <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="15" NAME="m_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_3_I_m_axis_data_tdata">
+        <PORT DIR="O" LEFT="47" NAME="m_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_3_I_m_axis_data_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="c_addsub_1" PORT="B"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="m_axis_data_tvalid" SIGIS="undef"/>
+        <PORT DIR="O" NAME="m_axis_data_tvalid" SIGIS="undef" SIGNAME="fir_compiler_3_I_m_axis_data_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_vector_logic_3" PORT="Op2"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" LEFT="15" NAME="s_axis_data_tdata" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_s_axis_data_tdata_Q">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="s_axis_data_tdata_Q"/>
@@ -1124,9 +1145,9 @@
           <PARAMETER NAME="HAS_TREADY" VALUE="0"/>
           <PARAMETER NAME="HAS_TSTRB" VALUE="0"/>
           <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
-          <PARAMETER NAME="LAYERED_METADATA" VALUE="xilinx.com:interface:datatypes:1.0 {TDATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chan} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency chan_stride format long minimum {} maximum {}} value 16} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value path} size {attribs {resolve_type generated dependency path_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency path_stride format long minimum {} maximum {}} value 16} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency out_width format long minimum {} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency out_fractwidth format long minimum {} maximum {}} value 0} signed {attribs {resolve_type generated dependency out_signed format bool minimum {} maximum {}} value true}}}}}}}}} TDATA_WIDTH 16 TUSER {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_data_valid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data_valid} enabled {attribs {resolve_type generated dependency data_valid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency data_valid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0}}} field_chanid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chanid} enabled {attribs {resolve_type generated dependency chanid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency chanid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency chanid_bitoffset format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} field_user {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value user} enabled {attribs {resolve_type generated dependency user_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency user_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency user_bitoffset format long minimum {} maximum {}} value 0}}}}}} TUSER_WIDTH 0}"/>
+          <PARAMETER NAME="LAYERED_METADATA" VALUE="xilinx.com:interface:datatypes:1.0 {TDATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chan} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency chan_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value path} size {attribs {resolve_type generated dependency path_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency path_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency out_width format long minimum {} maximum {}} value 41} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency out_fractwidth format long minimum {} maximum {}} value 0} signed {attribs {resolve_type generated dependency out_signed format bool minimum {} maximum {}} value true}}}}}}}}} TDATA_WIDTH 48 TUSER {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_data_valid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data_valid} enabled {attribs {resolve_type generated dependency data_valid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency data_valid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0}}} field_chanid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chanid} enabled {attribs {resolve_type generated dependency chanid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency chanid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency chanid_bitoffset format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} field_user {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value user} enabled {attribs {resolve_type generated dependency user_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency user_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency user_bitoffset format long minimum {} maximum {}} value 0}}}}}} TUSER_WIDTH 0}"/>
           <PARAMETER NAME="PHASE" VALUE="0.0"/>
-          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="2"/>
+          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="6"/>
           <PARAMETER NAME="TDEST_WIDTH" VALUE="0"/>
           <PARAMETER NAME="TID_WIDTH" VALUE="0"/>
           <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
@@ -1188,6 +1209,90 @@
         <PORT DIR="O" LEFT="0" NAME="Res" RIGHT="0" SIGIS="undef" SIGNAME="util_vector_logic_1_Res">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="tready_Q"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="4" FULLNAME="/util_vector_logic_2" HWVERSION="2.0" INSTANCE="util_vector_logic_2" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="util_vector_logic" VLNV="xilinx.com:ip:util_vector_logic:2.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="C_OPERATION" VALUE="and"/>
+        <PARAMETER NAME="C_SIZE" VALUE="1"/>
+        <PARAMETER NAME="Component_Name" VALUE="Signal_Proc_Pipeline_util_vector_logic_2_0"/>
+        <PARAMETER NAME="LOGO_FILE" VALUE="data/sym_andgate.png"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="Op1" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_0_I_m_axis_data_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="fir_compiler_0_I" PORT="m_axis_data_tvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="Op2" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_1_Q_m_axis_data_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="fir_compiler_1_Q" PORT="m_axis_data_tvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="0" NAME="Res" RIGHT="0" SIGIS="undef" SIGNAME="util_vector_logic_2_Res">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_vector_logic_4" PORT="Op1"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="4" FULLNAME="/util_vector_logic_3" HWVERSION="2.0" INSTANCE="util_vector_logic_3" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="util_vector_logic" VLNV="xilinx.com:ip:util_vector_logic:2.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="C_OPERATION" VALUE="and"/>
+        <PARAMETER NAME="C_SIZE" VALUE="1"/>
+        <PARAMETER NAME="Component_Name" VALUE="Signal_Proc_Pipeline_util_vector_logic_2_1"/>
+        <PARAMETER NAME="LOGO_FILE" VALUE="data/sym_andgate.png"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="Op1" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_2_Q_m_axis_data_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="fir_compiler_2_Q" PORT="m_axis_data_tvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="Op2" RIGHT="0" SIGIS="undef" SIGNAME="fir_compiler_3_I_m_axis_data_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="fir_compiler_3_I" PORT="m_axis_data_tvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="0" NAME="Res" RIGHT="0" SIGIS="undef" SIGNAME="util_vector_logic_3_Res">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_vector_logic_4" PORT="Op2"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="4" FULLNAME="/util_vector_logic_4" HWVERSION="2.0" INSTANCE="util_vector_logic_4" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="util_vector_logic" VLNV="xilinx.com:ip:util_vector_logic:2.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="C_OPERATION" VALUE="and"/>
+        <PARAMETER NAME="C_SIZE" VALUE="1"/>
+        <PARAMETER NAME="Component_Name" VALUE="Signal_Proc_Pipeline_util_vector_logic_2_2"/>
+        <PARAMETER NAME="LOGO_FILE" VALUE="data/sym_andgate.png"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="Op1" RIGHT="0" SIGIS="undef" SIGNAME="util_vector_logic_2_Res">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_vector_logic_2" PORT="Res"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="Op2" RIGHT="0" SIGIS="undef" SIGNAME="util_vector_logic_3_Res">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_vector_logic_3" PORT="Res"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="0" NAME="Res" RIGHT="0" SIGIS="undef" SIGNAME="util_vector_logic_4_Res">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="m_axis_data_tvalid"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>

@@ -58,10 +58,10 @@ USE c_addsub_v12_0_19.c_addsub_v12_0_19;
 
 ENTITY Signal_Proc_Pipeline_c_addsub_0_1 IS
   PORT (
-    A : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
-    B : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+    A : IN STD_LOGIC_VECTOR(47 DOWNTO 0);
+    B : IN STD_LOGIC_VECTOR(47 DOWNTO 0);
     CLK : IN STD_LOGIC;
-    S : OUT STD_LOGIC_VECTOR(16 DOWNTO 0)
+    S : OUT STD_LOGIC_VECTOR(47 DOWNTO 0)
   );
 END Signal_Proc_Pipeline_c_addsub_0_1;
 
@@ -98,8 +98,8 @@ ARCHITECTURE Signal_Proc_Pipeline_c_addsub_0_1_arch OF Signal_Proc_Pipeline_c_ad
       C_HAS_SINIT : INTEGER
     );
     PORT (
-      A : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
-      B : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+      A : IN STD_LOGIC_VECTOR(47 DOWNTO 0);
+      B : IN STD_LOGIC_VECTOR(47 DOWNTO 0);
       CLK : IN STD_LOGIC;
       ADD : IN STD_LOGIC;
       C_IN : IN STD_LOGIC;
@@ -109,7 +109,7 @@ ARCHITECTURE Signal_Proc_Pipeline_c_addsub_0_1_arch OF Signal_Proc_Pipeline_c_ad
       SSET : IN STD_LOGIC;
       SINIT : IN STD_LOGIC;
       C_OUT : OUT STD_LOGIC;
-      S : OUT STD_LOGIC_VECTOR(16 DOWNTO 0)
+      S : OUT STD_LOGIC_VECTOR(47 DOWNTO 0)
     );
   END COMPONENT c_addsub_v12_0_19;
   ATTRIBUTE X_INTERFACE_INFO : STRING;
@@ -126,24 +126,24 @@ ARCHITECTURE Signal_Proc_Pipeline_c_addsub_0_1_arch OF Signal_Proc_Pipeline_c_ad
   ATTRIBUTE X_INTERFACE_PARAMETER OF CLK: SIGNAL IS "XIL_INTERFACENAME clk_intf, ASSOCIATED_BUSIF s_intf:c_out_intf:sinit_intf:sset_intf:bypass_intf:c_in_intf:add_intf:b_intf:a_intf, ASSOCIATED_RESET SCLR, ASSOCIATED_CLKEN CE, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, INSERT_VIP 0";
   ATTRIBUTE X_INTERFACE_INFO OF S: SIGNAL IS "xilinx.com:signal:data:1.0 s_intf DATA";
   ATTRIBUTE X_INTERFACE_MODE OF S: SIGNAL IS "master s_intf";
-  ATTRIBUTE X_INTERFACE_PARAMETER OF S: SIGNAL IS "XIL_INTERFACENAME s_intf, LAYERED_METADATA xilinx.com:interface:datatypes:1.0 {DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum {} maximum {}} value 17} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format bool minimum {} maximu" & 
-"m {}} value TRUE}}}} DATA_WIDTH 17}";
+  ATTRIBUTE X_INTERFACE_PARAMETER OF S: SIGNAL IS "XIL_INTERFACENAME s_intf, LAYERED_METADATA xilinx.com:interface:datatypes:1.0 {DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum {} maximum {}} value 48} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format bool minimum {} maximu" & 
+"m {}} value TRUE}}}} DATA_WIDTH 48}";
 BEGIN
   U0 : c_addsub_v12_0_19
     GENERIC MAP (
       C_VERBOSITY => 0,
       C_XDEVICEFAMILY => "zynq",
       C_IMPLEMENTATION => 0,
-      C_A_WIDTH => 16,
-      C_B_WIDTH => 16,
-      C_OUT_WIDTH => 17,
+      C_A_WIDTH => 48,
+      C_B_WIDTH => 48,
+      C_OUT_WIDTH => 48,
       C_CE_OVERRIDES_SCLR => 0,
       C_A_TYPE => 0,
       C_B_TYPE => 0,
       C_LATENCY => 1,
       C_ADD_MODE => 1,
       C_B_CONSTANT => 0,
-      C_B_VALUE => "0000000000000000",
+      C_B_VALUE => "000000000000000000000000000000000000000000000000",
       C_AINIT_VAL => "0",
       C_SINIT_VAL => "0",
       C_CE_OVERRIDES_BYPASS => 1,
