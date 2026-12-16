@@ -34,8 +34,10 @@ module tb_Signal_Proc_Pipeline;
     wire [0:0]         tready_I;
     wire [0:0]         tready_Q;
     wire [0:0]         m_axis_data_tvalid;
-    wire signed [47:0] Add;
-    wire signed [47:0] Subtract;
+    wire [0:0]         m_axis_data_tvalid_power; // <-- BARU
+    wire signed [23:0] Add;
+    wire signed [23:0] Subtract;
+    wire [48:0]        o_power;                  // <-- BARU (49-bit unsigned power)
 
     // Array memori untuk menyimpan 8192 sampel 16-bit signed (I dan Q)
     reg signed [15:0] mem_I [0:NUM_SAMPLES-1];
@@ -43,19 +45,22 @@ module tb_Signal_Proc_Pipeline;
 
     // Variabel bantu simulasi & file output
     integer fd_out;
+    integer fd_power;                            // <-- BARU (file khusus output power)
     integer sample_cnt;
 
     // 3. Instansiasi DUT (Signal_Proc_Pipeline_wrapper)
     Signal_Proc_Pipeline_wrapper uut (
-        .Add                 (Add),
-        .Subtract            (Subtract),
-        .clk                 (clk),
-        .m_axis_data_tvalid  (m_axis_data_tvalid),
-        .s_axis_data_tdata_I (s_axis_data_tdata_I),
-        .s_axis_data_tdata_Q (s_axis_data_tdata_Q),
-        .s_axis_data_tvalid  (s_axis_data_tvalid),
-        .tready_I            (tready_I),
-        .tready_Q            (tready_Q)
+        .Add                      (Add),
+        .Subtract                 (Subtract),
+        .clk                      (clk),
+        .m_axis_data_tvalid       (m_axis_data_tvalid),
+        .m_axis_data_tvalid_power (m_axis_data_tvalid_power), // <-- BARU
+        .o_power                  (o_power),                  // <-- BARU
+        .s_axis_data_tdata_I      (s_axis_data_tdata_I),
+        .s_axis_data_tdata_Q      (s_axis_data_tdata_Q),
+        .s_axis_data_tvalid       (s_axis_data_tvalid),
+        .tready_I                 (tready_I),
+        .tready_Q                 (tready_Q)
     );
 
     // 4. Generator Clock (100 MHz)
@@ -75,7 +80,8 @@ module tb_Signal_Proc_Pipeline;
         // Muat file hex 16-bit untuk kanal I dan Q
         $readmemh("tb_ch1_chirp1_I_hex16.txt", mem_I);
         $readmemh("tb_ch1_chirp1_Q_hex16.txt", mem_Q);
-        fd_out = $fopen("tb_output.txt", "w");
+        fd_out   = $fopen("tb_output.txt", "w");
+        fd_power = $fopen("tb_output_power.txt", "w");
 
         // Tunggu stabilisasi awal
         repeat (10) @(posedge clk);
@@ -98,31 +104,27 @@ module tb_Signal_Proc_Pipeline;
         s_axis_data_tdata_I <= 16'sd0;
         s_axis_data_tdata_Q <= 16'sd0;
 
-        // Tunggu flushing pipeline FIR (perbesar jika memakai Hardware Oversampling tinggi)
-        repeat (1500) @(posedge clk);
+        // Tunggu flushing pipeline FIR + Square-Law Detector
+        repeat (2000) @(posedge clk);
 
         $display("Simulasi selesai. Total sampel terkirim: %0d", sample_cnt);
         $fclose(fd_out);
+        $fclose(fd_power);
         $finish;
     end
 
-
-    // 6. Rekam Output (Add dan Subtract) HANYA saat data valid (delay 5 clock)
-    reg m_axis_tvalid_d1; // Penunda 1 clock untuk menyamakan latensi c_addsub
-
+    // 6. Rekam Output FIR (Add dan Subtract)
     always @(posedge clk) begin
-        m_axis_tvalid_d1 <= m_axis_data_tvalid;
-        if (fd_out != 0 && m_axis_tvalid_d1) begin
+        if (fd_out != 0 && m_axis_data_tvalid) begin
             $fwrite(fd_out, "%0d %0d\n", Add, Subtract);
         end
     end
-//    reg [3:0] m_axis_tvalid_sr = 4'b0000; // Shift register penunda 5 clock
 
-//    always @(posedge clk) begin
-//        m_axis_tvalid_sr <= {m_axis_tvalid_sr[2:0], m_axis_data_tvalid};
-//        if (fd_out != 0 && m_axis_tvalid_sr[3]) begin
-//            $fwrite(fd_out, "%0d %0d\n", Add, Subtract);
-//        end
-//    end
+    // 7. Rekam Output Power (o_power) HANYA saat m_axis_data_tvalid_power aktif
+    always @(posedge clk) begin
+        if (fd_power != 0 && m_axis_data_tvalid_power) begin
+            $fwrite(fd_power, "%0d\n", o_power);
+        end
+    end
 
 endmodule

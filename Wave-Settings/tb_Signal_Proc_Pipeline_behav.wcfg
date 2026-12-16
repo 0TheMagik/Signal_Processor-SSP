@@ -12,14 +12,14 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0.000000 us"></ZoomStartTime>
-      <ZoomEndTime time="323.500001 us"></ZoomEndTime>
-      <Cursor1Time time="28.035000 us"></Cursor1Time>
+      <ZoomEndTime time="3,255.000001 us"></ZoomEndTime>
+      <Cursor1Time time="4,793.945000 us"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="276"></NameColumnWidth>
-      <ValueColumnWidth column_width="108"></ValueColumnWidth>
+      <ValueColumnWidth column_width="104"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="14" />
+   <WVObjectSize size="15" />
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/clk" type="logic">
       <obj_property name="ElementShortName">clk</obj_property>
       <obj_property name="ObjectShortName">clk</obj_property>
@@ -64,6 +64,13 @@
       <obj_property name="CellHeight">100</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
    </wvobject>
+   <wvobject fp_name="/tb_Signal_Proc_Pipeline/o_power" type="array">
+      <obj_property name="ElementShortName">o_power[48:0]</obj_property>
+      <obj_property name="ObjectShortName">o_power[48:0]</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/fd_out" type="array">
       <obj_property name="ElementShortName">fd_out[31:0]</obj_property>
       <obj_property name="ObjectShortName">fd_out[31:0]</obj_property>
@@ -81,14 +88,14 @@
       <obj_property name="ObjectShortName">NUM_SAMPLES[31:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_Signal_Proc_Pipeline/uut/Signal_Proc_Pipeline_i/fir_compiler_0_I/m_axis_data_tdata" type="array">
-      <obj_property name="ElementShortName">m_axis_data_tdata[47:0]</obj_property>
-      <obj_property name="ObjectShortName">m_axis_data_tdata[47:0]</obj_property>
+      <obj_property name="ElementShortName">m_axis_data_tdata[23:0]</obj_property>
+      <obj_property name="ObjectShortName">m_axis_data_tdata[23:0]</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
       <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
       <obj_property name="CellHeight">100</obj_property>
    </wvobject>
-   <wvobject fp_name="/tb_Signal_Proc_Pipeline/m_axis_data_tvalid" type="logic">
-      <obj_property name="ElementShortName">m_axis_data_tvalid</obj_property>
-      <obj_property name="ObjectShortName">m_axis_data_tvalid</obj_property>
+   <wvobject fp_name="/tb_Signal_Proc_Pipeline/m_axis_data_tvalid" type="array">
+      <obj_property name="ElementShortName">m_axis_data_tvalid[0:0]</obj_property>
+      <obj_property name="ObjectShortName">m_axis_data_tvalid[0:0]</obj_property>
    </wvobject>
 </wave_config>

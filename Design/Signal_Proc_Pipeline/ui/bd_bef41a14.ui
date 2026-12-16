@@ -6,8 +6,8 @@
    "Color Coded_ScaleFactor":"0.994003",
    "Color Coded_TopLeft":"-227,1",
    "Default View_Layers":"/c_addsub_0_S:true|/c_addsub_1_S:true|",
-   "Default View_ScaleFactor":"0.622334",
-   "Default View_TopLeft":"-413,-270",
+   "Default View_ScaleFactor":"0.763747",
+   "Default View_TopLeft":"659,-115",
    "Display-PortTypeData":"true",
    "Display-PortTypeOthers":"true",
    "ExpandedHierarchyInLayout":"",
@@ -62,51 +62,61 @@ pagesize -pg 1 -db -bbox -sgen -250 -130 1380 1420
    "Reduced Jogs_TopLeft":"275,431",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
 #  -string -flagsOSRD
-preplace port port-id_clk -pg 1 -lvl 0 -x -40 -y 50 -defaultsOSRD
-preplace port port-id_s_axis_data_tvalid -pg 1 -lvl 0 -x -40 -y 160 -defaultsOSRD
-preplace portBus s_axis_data_tdata_I -pg 1 -lvl 0 -x -40 -y 180 -defaultsOSRD
-preplace portBus s_axis_data_tdata_Q -pg 1 -lvl 0 -x -40 -y 460 -defaultsOSRD
-preplace portBus tready_I -pg 1 -lvl 4 -x 1200 -y 100 -defaultsOSRD
-preplace portBus tready_Q -pg 1 -lvl 4 -x 1200 -y 220 -defaultsOSRD
-preplace portBus m_axis_data_tvalid -pg 1 -lvl 4 -x 1200 -y 360 -defaultsOSRD
-preplace portBus Add -pg 1 -lvl 4 -x 1200 -y -60 -defaultsOSRD
-preplace portBus Subtract -pg 1 -lvl 4 -x 1200 -y -180 -defaultsOSRD
+preplace port port-id_clk -pg 1 -lvl 0 -x -50 -y 50 -defaultsOSRD
+preplace port port-id_s_axis_data_tvalid -pg 1 -lvl 0 -x -50 -y 160 -defaultsOSRD
+preplace portBus s_axis_data_tdata_I -pg 1 -lvl 0 -x -50 -y 180 -defaultsOSRD
+preplace portBus s_axis_data_tdata_Q -pg 1 -lvl 0 -x -50 -y 460 -defaultsOSRD
+preplace portBus tready_I -pg 1 -lvl 6 -x 1620 -y 100 -defaultsOSRD
+preplace portBus tready_Q -pg 1 -lvl 6 -x 1620 -y 220 -defaultsOSRD
+preplace portBus m_axis_data_tvalid -pg 1 -lvl 6 -x 1620 -y 360 -defaultsOSRD
+preplace portBus Subtract -pg 1 -lvl 6 -x 1620 -y -510 -defaultsOSRD
+preplace portBus Add -pg 1 -lvl 6 -x 1620 -y -470 -defaultsOSRD
+preplace portBus m_axis_data_tvalid_power -pg 1 -lvl 6 -x 1620 -y 270 -defaultsOSRD
+preplace portBus o_power -pg 1 -lvl 6 -x 1620 -y -210 -defaultsOSRD
 preplace inst fir_compiler_0_I -pg 1 -lvl 1 -x 250 -y -130 -defaultsOSRD
-preplace inst c_addsub_0 -pg 1 -lvl 3 -x 1020 -y -180 -defaultsOSRD
+preplace inst c_addsub_0 -pg 1 -lvl 3 -x 1010 -y -180 -defaultsOSRD
 preplace inst fir_compiler_1_Q -pg 1 -lvl 1 -x 250 -y 50 -defaultsOSRD
 preplace inst fir_compiler_2_Q -pg 1 -lvl 1 -x 250 -y 230 -defaultsOSRD
 preplace inst fir_compiler_3_I -pg 1 -lvl 1 -x 250 -y 410 -defaultsOSRD
-preplace inst c_addsub_1 -pg 1 -lvl 3 -x 1020 -y -40 -defaultsOSRD
+preplace inst c_addsub_1 -pg 1 -lvl 3 -x 1010 -y -40 -defaultsOSRD
 preplace inst util_vector_logic_0 -pg 1 -lvl 2 -x 700 -y 100 -swap {1 0 2} -defaultsOSRD
 preplace inst util_vector_logic_1 -pg 1 -lvl 2 -x 700 -y 220 -defaultsOSRD
 preplace inst util_vector_logic_2 -pg 1 -lvl 2 -x 700 -y 340 -defaultsOSRD
 preplace inst util_vector_logic_3 -pg 1 -lvl 2 -x 700 -y 460 -defaultsOSRD
-preplace inst util_vector_logic_4 -pg 1 -lvl 3 -x 1020 -y 360 -defaultsOSRD
-preplace netloc clk_1 1 0 3 -10 -260 N -260 870
-preplace netloc fir_compiler_0_I_s_axis_data_tready 1 0 2 20 -270 540J
-preplace netloc fir_compiler_0_m_axis_data_tdata 1 1 2 N -130 850
-preplace netloc fir_compiler_1_Q_s_axis_data_tready 1 0 2 30 -250 530J
-preplace netloc fir_compiler_1_m_axis_data_tdata 1 1 2 470 -70 860
-preplace netloc fir_compiler_2_Q_s_axis_data_tready 1 0 2 40 -240 520J
-preplace netloc fir_compiler_2_m_axis_data_tdata 1 1 2 490 -60 N
-preplace netloc fir_compiler_3_I_s_axis_data_tready 1 0 2 50 -230 500J
-preplace netloc fir_compiler_3_m_axis_data_tdata 1 1 2 510 -40 N
-preplace netloc s_axis_data_tdata_I_1 1 0 1 -20 -150n
-preplace netloc s_axis_data_tdata_Q_1 1 0 1 0 210n
-preplace netloc s_axis_data_tvalid_1 1 0 1 10 -110n
-preplace netloc util_vector_logic_0_Res 1 2 2 NJ 100 N
-preplace netloc util_vector_logic_1_Res 1 2 2 NJ 220 N
-preplace netloc util_vector_logic_2_Res 1 2 1 850 340n
-preplace netloc util_vector_logic_3_Res 1 2 1 870 370n
-preplace netloc fir_compiler_3_I_m_axis_data_tvalid 1 1 1 450 430n
-preplace netloc fir_compiler_2_Q_m_axis_data_tvalid 1 1 1 460 250n
-preplace netloc fir_compiler_1_Q_m_axis_data_tvalid 1 1 1 470 70n
+preplace inst util_vector_logic_4 -pg 1 -lvl 3 -x 1010 -y 360 -defaultsOSRD
+preplace inst mult_gen_0 -pg 1 -lvl 4 -x 1300 -y -270 -defaultsOSRD
+preplace inst mult_gen_1 -pg 1 -lvl 4 -x 1300 -y -130 -defaultsOSRD
+preplace inst c_addsub_2 -pg 1 -lvl 5 -x 1500 -y -210 -defaultsOSRD
+preplace inst c_shift_ram_0 -pg 1 -lvl 4 -x 1300 -y 270 -defaultsOSRD
+preplace netloc clk_1 1 0 4 0 -270 N -270 N -270 1180
 preplace netloc fir_compiler_0_I_m_axis_data_tvalid 1 1 1 480 -110n
-preplace netloc util_vector_logic_4_Res 1 3 1 N 360
-preplace netloc c_addsub_1_S 1 3 1 1170 -60n
-preplace netloc c_addsub_0_S 1 3 1 N -180
-levelinfo -pg 1 -40 250 700 1020 1200
-pagesize -pg 1 -db -bbox -sgen -260 -450 1520 1070
+preplace netloc fir_compiler_0_I_s_axis_data_tready 1 0 2 20 -260 540J
+preplace netloc fir_compiler_0_m_axis_data_tdata 1 1 2 N -130 850
+preplace netloc fir_compiler_1_Q_m_axis_data_tvalid 1 1 1 470 70n
+preplace netloc fir_compiler_1_Q_s_axis_data_tready 1 0 2 30 -250 530J
+preplace netloc fir_compiler_1_m_axis_data_tdata 1 1 2 470 -120 860
+preplace netloc fir_compiler_2_Q_m_axis_data_tvalid 1 1 1 460 250n
+preplace netloc fir_compiler_2_Q_s_axis_data_tready 1 0 2 50 -230 500J
+preplace netloc fir_compiler_2_m_axis_data_tdata 1 1 2 490 -50 N
+preplace netloc fir_compiler_3_I_m_axis_data_tvalid 1 1 1 450 430n
+preplace netloc fir_compiler_3_I_s_axis_data_tready 1 0 2 40 -240 510J
+preplace netloc fir_compiler_3_m_axis_data_tdata 1 1 2 520 -30 N
+preplace netloc s_axis_data_tdata_I_1 1 0 1 -10 -150n
+preplace netloc s_axis_data_tdata_Q_1 1 0 1 10 210n
+preplace netloc s_axis_data_tvalid_1 1 0 1 20 -110n
+preplace netloc util_vector_logic_0_Res 1 2 4 NJ 100 N 100 N 100 N
+preplace netloc util_vector_logic_1_Res 1 2 4 NJ 220 1160 200 N 200 1590
+preplace netloc util_vector_logic_2_Res 1 2 1 850 340n
+preplace netloc util_vector_logic_3_Res 1 2 1 860 370n
+preplace netloc c_addsub_0_S 1 3 3 1190 -510 N -510 N
+preplace netloc c_addsub_1_S 1 3 3 1200 -470 N -470 N
+preplace netloc util_vector_logic_4_Res 1 3 3 1200 360 NJ 360 N
+preplace netloc c_shift_ram_0_Q 1 4 2 NJ 270 N
+preplace netloc mult_gen_0_P 1 4 1 1400 -270n
+preplace netloc mult_gen_1_P 1 4 1 1400 -200n
+preplace netloc c_addsub_2_S 1 5 1 N -210
+levelinfo -pg 1 -50 250 700 1010 1300 1500 1620
+pagesize -pg 1 -db -bbox -sgen -280 -530 1870 1070
 "
 }
 0

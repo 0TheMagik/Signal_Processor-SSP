@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x24B72E5C4065B516",
+      "boundary_crc": "0xDC338B5DBA9D36D5",
       "device": "xc7z010clg400-1",
       "name": "Signal_Proc_Pipeline",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
@@ -20,7 +20,11 @@
       "util_vector_logic_1": "",
       "util_vector_logic_2": "",
       "util_vector_logic_3": "",
-      "util_vector_logic_4": ""
+      "util_vector_logic_4": "",
+      "mult_gen_0": "",
+      "mult_gen_1": "",
+      "c_addsub_2": "",
+      "c_shift_ram_0": ""
     },
     "ports": {
       "clk": {
@@ -84,36 +88,71 @@
           }
         }
       },
-      "Add": {
+      "Subtract": {
         "type": "data",
         "direction": "O",
-        "left": "47",
+        "left": "23",
         "right": "0",
         "parameters": {
           "LAYERED_METADATA": {
             "value": [
               "xilinx.com:interface:datatypes:1.0 {",
               "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
-              "{} maximum {}} value 48} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
-              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 48",
+              "{} maximum {}} value 24} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
+              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 24",
               "}"
             ],
             "value_src": "ip_prop"
           }
         }
       },
-      "Subtract": {
+      "Add": {
         "type": "data",
         "direction": "O",
-        "left": "47",
+        "left": "23",
         "right": "0",
         "parameters": {
           "LAYERED_METADATA": {
             "value": [
               "xilinx.com:interface:datatypes:1.0 {",
               "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
-              "{} maximum {}} value 48} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
-              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 48",
+              "{} maximum {}} value 24} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
+              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 24",
+              "}"
+            ],
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "m_axis_data_tvalid_power": {
+        "type": "data",
+        "direction": "O",
+        "left": "0",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": [
+              "xilinx.com:interface:datatypes:1.0 {",
+              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency data_bitwidth format long",
+              "minimum {} maximum {}} value 1} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0}}} DATA_WIDTH 1",
+              "}"
+            ],
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "o_power": {
+        "type": "data",
+        "direction": "O",
+        "left": "48",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": [
+              "xilinx.com:interface:datatypes:1.0 {",
+              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
+              "{} maximum {}} value 49} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
+              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 49",
               "}"
             ],
             "value_src": "ip_prop"
@@ -175,10 +214,10 @@
             "value": "1"
           },
           "Output_Rounding_Mode": {
-            "value": "Full_Precision"
+            "value": "Symmetric_Rounding_to_Infinity"
           },
           "Output_Width": {
-            "value": "41"
+            "value": "24"
           },
           "Quantization": {
             "value": "Integer_Coefficients"
@@ -205,28 +244,28 @@
         "inst_hier_path": "c_addsub_0",
         "parameters": {
           "A_Width": {
-            "value": "48"
+            "value": "24"
           },
           "Add_Mode": {
             "value": "Subtract"
           },
           "B_Value": {
-            "value": "000000000000000000000000000000000000000000000000"
+            "value": "000000000000000000000000"
           },
           "B_Width": {
-            "value": "48"
+            "value": "24"
           },
           "CE": {
             "value": "false"
           },
           "Latency": {
-            "value": "1"
+            "value": "0"
           },
           "Latency_Configuration": {
             "value": "Manual"
           },
           "Out_Width": {
-            "value": "48"
+            "value": "24"
           }
         }
       },
@@ -280,10 +319,10 @@
             "value": "1"
           },
           "Output_Rounding_Mode": {
-            "value": "Full_Precision"
+            "value": "Symmetric_Rounding_to_Infinity"
           },
           "Output_Width": {
-            "value": "41"
+            "value": "24"
           },
           "Quantization": {
             "value": "Integer_Coefficients"
@@ -343,10 +382,10 @@
             "value": "Systolic_Multiply_Accumulate"
           },
           "Output_Rounding_Mode": {
-            "value": "Full_Precision"
+            "value": "Symmetric_Rounding_to_Infinity"
           },
           "Output_Width": {
-            "value": "41"
+            "value": "24"
           },
           "Quantization": {
             "value": "Integer_Coefficients"
@@ -400,10 +439,10 @@
             "value": "Systolic_Multiply_Accumulate"
           },
           "Output_Rounding_Mode": {
-            "value": "Full_Precision"
+            "value": "Symmetric_Rounding_to_Infinity"
           },
           "Output_Width": {
-            "value": "41"
+            "value": "24"
           },
           "Quantization": {
             "value": "Integer_Coefficients"
@@ -427,25 +466,25 @@
         "inst_hier_path": "c_addsub_1",
         "parameters": {
           "A_Width": {
-            "value": "48"
+            "value": "24"
           },
           "B_Value": {
-            "value": "000000000000000000000000000000000000000000000000"
+            "value": "000000000000000000000000"
           },
           "B_Width": {
-            "value": "48"
+            "value": "24"
           },
           "CE": {
             "value": "false"
           },
           "Latency": {
-            "value": "1"
+            "value": "0"
           },
           "Latency_Configuration": {
             "value": "Manual"
           },
           "Out_Width": {
-            "value": "48"
+            "value": "24"
           }
         }
       },
@@ -508,19 +547,128 @@
             "value": "1"
           }
         }
+      },
+      "mult_gen_0": {
+        "vlnv": "xilinx.com:ip:mult_gen:12.0",
+        "ip_revision": "22",
+        "xci_name": "Signal_Proc_Pipeline_mult_gen_0_1",
+        "xci_path": "ip\\Signal_Proc_Pipeline_mult_gen_0_1\\Signal_Proc_Pipeline_mult_gen_0_1.xci",
+        "inst_hier_path": "mult_gen_0",
+        "parameters": {
+          "Multiplier_Construction": {
+            "value": "Use_LUTs"
+          },
+          "PipeStages": {
+            "value": "5"
+          },
+          "PortAWidth": {
+            "value": "24"
+          },
+          "PortBWidth": {
+            "value": "24"
+          }
+        }
+      },
+      "mult_gen_1": {
+        "vlnv": "xilinx.com:ip:mult_gen:12.0",
+        "ip_revision": "22",
+        "xci_name": "Signal_Proc_Pipeline_mult_gen_0_2",
+        "xci_path": "ip\\Signal_Proc_Pipeline_mult_gen_0_2\\Signal_Proc_Pipeline_mult_gen_0_2.xci",
+        "inst_hier_path": "mult_gen_1",
+        "parameters": {
+          "PipeStages": {
+            "value": "5"
+          },
+          "PortAWidth": {
+            "value": "24"
+          },
+          "PortBWidth": {
+            "value": "24"
+          }
+        }
+      },
+      "c_addsub_2": {
+        "vlnv": "xilinx.com:ip:c_addsub:12.0",
+        "ip_revision": "19",
+        "xci_name": "Signal_Proc_Pipeline_c_addsub_0_2",
+        "xci_path": "ip\\Signal_Proc_Pipeline_c_addsub_0_2\\Signal_Proc_Pipeline_c_addsub_0_2.xci",
+        "inst_hier_path": "c_addsub_2",
+        "parameters": {
+          "A_Type": {
+            "value": "Signed"
+          },
+          "A_Width": {
+            "value": "48"
+          },
+          "Add_Mode": {
+            "value": "Add"
+          },
+          "B_Type": {
+            "value": "Signed"
+          },
+          "B_Value": {
+            "value": "000000000000000000000000000000000000000000000000"
+          },
+          "B_Width": {
+            "value": "48"
+          },
+          "CE": {
+            "value": "false"
+          },
+          "Latency": {
+            "value": "0"
+          },
+          "Latency_Configuration": {
+            "value": "Manual"
+          },
+          "Out_Width": {
+            "value": "49"
+          }
+        }
+      },
+      "c_shift_ram_0": {
+        "vlnv": "xilinx.com:ip:c_shift_ram:12.0",
+        "ip_revision": "18",
+        "xci_name": "Signal_Proc_Pipeline_c_shift_ram_0_0",
+        "xci_path": "ip\\Signal_Proc_Pipeline_c_shift_ram_0_0\\Signal_Proc_Pipeline_c_shift_ram_0_0.xci",
+        "inst_hier_path": "c_shift_ram_0",
+        "parameters": {
+          "Depth": {
+            "value": "5"
+          },
+          "Width": {
+            "value": "1"
+          }
+        }
       }
     },
     "nets": {
       "c_addsub_0_S": {
         "ports": [
           "c_addsub_0/S",
-          "Subtract"
+          "Subtract",
+          "mult_gen_0/A",
+          "mult_gen_0/B"
         ]
       },
       "c_addsub_1_S": {
         "ports": [
           "c_addsub_1/S",
-          "Add"
+          "Add",
+          "mult_gen_1/B",
+          "mult_gen_1/A"
+        ]
+      },
+      "c_addsub_2_S": {
+        "ports": [
+          "c_addsub_2/S",
+          "o_power"
+        ]
+      },
+      "c_shift_ram_0_Q": {
+        "ports": [
+          "c_shift_ram_0/Q",
+          "m_axis_data_tvalid_power"
         ]
       },
       "clk_1": {
@@ -530,8 +678,9 @@
           "fir_compiler_1_Q/aclk",
           "fir_compiler_2_Q/aclk",
           "fir_compiler_3_I/aclk",
-          "c_addsub_0/CLK",
-          "c_addsub_1/CLK"
+          "mult_gen_0/CLK",
+          "mult_gen_1/CLK",
+          "c_shift_ram_0/CLK"
         ]
       },
       "fir_compiler_0_I_m_axis_data_tvalid": {
@@ -606,6 +755,18 @@
           "c_addsub_1/B"
         ]
       },
+      "mult_gen_0_P": {
+        "ports": [
+          "mult_gen_0/P",
+          "c_addsub_2/A"
+        ]
+      },
+      "mult_gen_1_P": {
+        "ports": [
+          "mult_gen_1/P",
+          "c_addsub_2/B"
+        ]
+      },
       "s_axis_data_tdata_I_1": {
         "ports": [
           "s_axis_data_tdata_I",
@@ -656,7 +817,8 @@
       "util_vector_logic_4_Res": {
         "ports": [
           "util_vector_logic_4/Res",
-          "m_axis_data_tvalid"
+          "m_axis_data_tvalid",
+          "c_shift_ram_0/D"
         ]
       }
     }
